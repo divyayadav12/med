@@ -222,3 +222,43 @@ td select{background:#0a0a0c;color:#fff;border:1px solid var(--line);border-radi
 .impact-grid>*{flex:0 0 min(390px,86vw);scroll-snap-align:start}
 .impact-grid::-webkit-scrollbar{height:6px}
 .impact-grid::-webkit-scrollbar-thumb{background:linear-gradient(90deg,var(--teal),var(--violet));border-radius:99px}
+
+/* Medical palette: solid emerald + warm amber, no AI gradient */
+:root{--teal:#10b981;--blue:#059669;--violet:#f59e0b;--grad:linear-gradient(120deg,#059669,#059669)}
+.btn{background:#059669;box-shadow:0 12px 28px rgba(5,150,105,.35)}
+.btn:hover{background:#10b981;box-shadow:0 16px 34px rgba(16,185,129,.4)}
+.logo-mark{background:#059669;box-shadow:0 10px 24px rgba(5,150,105,.4)}
+h1 em{background:none;-webkit-background-clip:initial;color:#10b981}
+.step-no{background:none;-webkit-background-clip:initial;color:#10b981}
+.stat b{background:none;-webkit-background-clip:initial;color:#34d399}
+.bars i{background:#10b981}
+.bars i:nth-child(even){background:#f59e0b}
+.pill,.kicker{border-color:rgba(16,185,129,.5);color:#34d399;background:rgba(16,185,129,.08)}
+a{color:#34d399}
+.stack-meta b{background:#f59e0b;color:#111}
+.stack-meta span{color:#34d399}
+.impact-card:hover .impact-arrow{background:#059669}
+.footer-name:hover{-webkit-text-stroke:1.5px rgba(16,185,129,.8)}
+.socials a:hover{background:#059669}
+.section .grid3::-webkit-scrollbar-thumb,.section .grid4::-webkit-scrollbar-thumb,.section .grid2::-webkit-scrollbar-thumb,.impact-grid::-webkit-scrollbar-thumb{background:#059669}
+.tabs button.active{background:#059669}
+.bg-orbs i:nth-child(1){background:#064e3b}.bg-orbs i:nth-child(2){background:#451a03}.bg-orbs i:nth-child(3){background:#052e2b}
+.ecg polyline{stroke:#10b981;filter:drop-shadow(0 0 6px rgba(16,185,129,.8))}
+
+/* Smaller cards everywhere */
+.section .grid3>*,.section .grid2>*{flex-basis:min(300px,82vw)}
+.section .grid4>*{flex-basis:min(240px,76vw)}
+.impact-grid>*{flex-basis:min(320px,84vw)}
+.impact-card{height:440px}
+.card{padding:19px;border-radius:18px}
+.card-img{height:145px}.image-card.tall .card-img{height:210px}
+.card-body{padding:17px}
+.card-body h3,.card.mini h3{font-size:17px}
+.card-body p,.card.mini p{font-size:14px}
+.step-no{font-size:34px}
+.team-card img{width:86px;height:86px}
+.stack-card{min-height:280px;padding:30px 34px}
+.stack-left h3{font-size:clamp(24px,3vw,33px)}
+.head{margin-bottom:22px}
+.section{padding:56px 0 6px}
+@media(max-width:600px){.impact-card{height:340px}}
