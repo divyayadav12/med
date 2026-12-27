@@ -262,3 +262,32 @@ a{color:#34d399}
 .head{margin-bottom:22px}
 .section{padding:56px 0 6px}
 @media(max-width:600px){.impact-card{height:340px}}
+
+/* Text colours: black & white only */
+:root{--teal:#ffffff;--blue:#ffffff;--violet:#ffffff;--muted:#d6d6d6;--grad:linear-gradient(120deg,#ffffff,#ffffff)}
+body{color:#fff}
+a{color:#fff}
+p,small,.note,.stack-right li,.footer-grid button,.footer-grid a,.badges span,.kpis span,.stat span{color:#d6d6d6}
+h1 em,.step-no,.stat b,.stack-meta span,.pill,.kicker{color:#fff}
+.pill,.kicker{border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.06)}
+.btn{background:#fff;color:#000;box-shadow:0 12px 28px rgba(255,255,255,.18)}
+.btn:hover{background:#e5e5e5;color:#000;box-shadow:0 16px 34px rgba(255,255,255,.25)}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+.logo-mark{background:#fff;color:#000;box-shadow:0 10px 24px rgba(255,255,255,.2)}
+.logo small{color:#fff}
+.stack-meta b{background:#fff;color:#000}
+.bars i,.bars i:nth-child(even){background:#fff}
+.bars i:nth-child(even){background:#8a8a8a}
+.ecg polyline{stroke:#fff;filter:drop-shadow(0 0 6px rgba(255,255,255,.7))}
+.stack-right li::before{border-color:#fff;color:#fff}
+.impact-card:hover .impact-arrow{background:#fff;color:#000}
+.footer-name:hover{-webkit-text-stroke:1.5px rgba(255,255,255,.9)}
+.socials a:hover{background:#fff;color:#000!important}
+.footer-grid button:hover,.footer-grid a:hover{color:#fff}
+.tabs button.active{background:#fff;color:#000}
+.section .grid3::-webkit-scrollbar-thumb,.section .grid4::-webkit-scrollbar-thumb,.section .grid2::-webkit-scrollbar-thumb,.impact-grid::-webkit-scrollbar-thumb{background:#fff}
+.bg-orbs i{background:#1a1a1a!important}
+.float-card{border-color:rgba(255,255,255,.35)}
+.team-card img{border-color:rgba(255,255,255,.5)}
+.form-msg{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.45);color:#fff}
+th{color:#fff}
