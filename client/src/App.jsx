@@ -457,7 +457,7 @@ function DemoForm() {
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value });
   const submit = async (e) => {
     e.preventDefault(); setBusy(true); setMsg('');
-    try { const d = await api('/leads', { method: 'POST', body: JSON.stringify(form) }); setMsg(d.message); e.target.reset(); }
+    try { const d = await api('/leads', { method: 'POST', body: JSON.stringify(form) }); setMsg('✓ ' + (d.message || 'Demo request submitted successfully. Our team will call you soon.')); setForm({ name: '', hospital: '', phone: '', email: '', city: '', facilitySize: '', interest: 'MedoNext HMS', preferredTime: '', message: '', consent: false }); }
     catch (err) {
       const saved = JSON.parse(localStorage.getItem('medonext_leads_backup') || '[]'); saved.push(form);
       localStorage.setItem('medonext_leads_backup', JSON.stringify(saved));
@@ -479,7 +479,7 @@ function DemoForm() {
       </div>
       <div className="row">
         <label>I am interested in<select value={form.interest} onChange={set('interest')}><option>MedoNext HMS</option><option>Laboratory</option><option>Pharmacy</option><option>Clinic Management</option><option>Blood Bank</option><option>Smart HR</option></select></label>
-        <label>Preferred demo time<input value={form.preferredTime} onChange={set('preferredTime')} placeholder="e.g. Tomorrow 11am" /></label>
+        <label>Preferred demo date &amp; time<input type="datetime-local" value={form.preferredTime} onChange={set('preferredTime')} min={new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16)} /></label>
       </div>
       <label>Anything we should prepare?<textarea rows="3" value={form.message} onChange={set('message')} /></label>
       <label className="check"><input type="checkbox" checked={form.consent} onChange={set('consent')} /> I agree to be contacted about this demo request. *</label>
@@ -495,7 +495,7 @@ function ReviewForm() {
   const set = (k) => (e) => setForm({ ...form, [k]: k === 'rating' ? Number(e.target.value) : e.target.value });
   const submit = async (e) => {
     e.preventDefault();
-    try { const d = await api('/reviews', { method: 'POST', body: JSON.stringify(form) }); setMsg(d.message); e.target.reset(); }
+    try { const d = await api('/reviews', { method: 'POST', body: JSON.stringify(form) }); setMsg('✓ ' + (d.message || 'Review submitted successfully. It will appear after admin approval.')); setForm({ name: '', role: '', facilityType: '', rating: 5, message: '' }); }
     catch (err) { setMsg(err.message); }
   };
   return (
