@@ -56,13 +56,13 @@ function Counter({ to, suffix = '' }) {
 }
 
 const journey = [
-  ['Reception', 'Patient registers once. Token, doctor queue and visit type appear instantly.'],
-  ['OPD & EMR', 'Doctor sees history, writes the prescription and orders tests from one screen.'],
-  ['Laboratory', 'Barcode sample moves to the lab. The report returns to the patient record.'],
-  ['Pharmacy', 'The prescription reaches the counter. Stock updates with every dispense.'],
-  ['IPD & Ward', 'Bed, nursing notes, rounds and charges stay connected during admission.'],
-  ['Billing', 'Every charge is already present — no hunting through registers.'],
-  ['Discharge', 'The discharge summary closes the journey cleanly, with follow-up reminders.']
+  ['Reception', 'Patient registers once. Token, doctor queue and visit type appear instantly.', ['ABHA creation & linking at registration', 'Smart token and doctor queue', 'Appointment, walk-in and emergency flow']],
+  ['OPD & EMR', 'Doctor sees history, writes the prescription and orders tests from one screen.', ['Complete patient history in one view', 'E-prescription with dosage templates', 'Lab & radiology orders from the same screen']],
+  ['Laboratory', 'Barcode sample moves to the lab. The report returns to the patient record.', ['Barcode sample tracking', 'Analyser integration, no manual entry', 'Report auto-shared to doctor & patient']],
+  ['Pharmacy', 'The prescription reaches the counter. Stock updates with every dispense.', ['Prescription directly at the counter', 'Batch, expiry and stock alerts', 'GST-ready pharmacy billing']],
+  ['IPD & Ward', 'Bed, nursing notes, rounds and charges stay connected during admission.', ['Bed management & ward rounds', 'Nursing notes and vitals charting', 'Every charge captured automatically']],
+  ['Billing', 'Every charge is already present — no hunting through registers.', ['OPD, IPD, pharmacy & lab in one bill', 'Insurance / TPA and package billing', 'Discount approval with full audit trail']],
+  ['Discharge', 'The discharge summary closes the journey cleanly, with follow-up reminders.', ['One-click discharge summary', 'Follow-up appointment reminders', 'WhatsApp / SMS report sharing']]
 ];
 
 const features = [
@@ -215,13 +215,23 @@ export default function App() {
 
       {/* PATIENT JOURNEY */}
       <section id="journey" className="section">
-        <SectionHead kicker="Patient Journey" title="Scroll sideways. Walk through the hospital." text="One patient record moves through every department. No repeated typing. No lost paper. No blind spots." />
-        <div className="journey">
-          {journey.map(([t, d], i) => (
-            <Reveal key={t} delay={i * 70}><Tilt className="card step-card">
-              <span className="step-no">{String(i + 1).padStart(2, '0')}</span>
-              <small>Step {i + 1} of {journey.length}</small><h3>{t}</h3><p>{d}</p>
-            </Tilt></Reveal>
+        <SectionHead kicker="Patient Journey" title="Scroll down. Walk through the hospital." text="One patient record moves through every department. No repeated typing. No lost paper. No blind spots." />
+        <div className="journey-stack">
+          {journey.map(([t, d, points], i) => (
+            <div className="stack-wrap" key={t} style={{ top: `${104 + i * 16}px`, zIndex: i + 1 }}>
+              <div className="stack-card">
+                <div className="stack-left">
+                  <div className="stack-meta"><span>STEP {String(i + 1).padStart(2, '0')}</span><b>{i === 0 ? 'Start Here' : i === journey.length - 1 ? 'Journey Complete' : 'Connected Flow'}</b></div>
+                  <span className="step-no">{String(i + 1).padStart(2, '0')}</span>
+                  <h3>{t}</h3><p>{d}</p>
+                  <small>Step {i + 1} of {journey.length} · One connected patient record</small>
+                </div>
+                <div className="stack-right">
+                  <ul>{points.map(pt => <li key={pt}>{pt}</li>)}</ul>
+                  <button className="btn full" onClick={() => go('demo')}>See {t} in a Live Demo →</button>
+                </div>
+              </div>
+            </div>
           ))}
         </div>
         <div className="stats">

@@ -194,3 +194,19 @@ td select{background:#0a0a0c;color:#fff;border:1px solid var(--line);border-radi
 .footer-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:52px;padding-top:22px;color:#7c8794;font-size:13px}
 @media(max-width:980px){.impact-grid{grid-template-columns:1fr}.impact-mid{margin-top:0}.impact-card{height:440px}.footer-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.footer-grid{grid-template-columns:1fr}.impact-card{height:380px}}
+
+/* Journey stacking cards (FAST-India style: scroll par ek ke upar ek) */
+.journey-stack{display:grid;gap:30px;padding-bottom:10px}
+.stack-wrap{position:sticky}
+.stack-card{display:grid;grid-template-columns:1.25fr 1fr;gap:34px;align-items:center;min-height:330px;padding:38px 42px;border-radius:26px;background:linear-gradient(150deg,#111114,#060607 65%);border:1px solid rgba(255,255,255,.16);box-shadow:0 -18px 50px rgba(0,0,0,.65),0 34px 70px rgba(0,0,0,.55);transition:border-color .3s,box-shadow .3s}
+.stack-card:hover{border-color:rgba(25,211,197,.55);box-shadow:0 -18px 50px rgba(0,0,0,.65),0 34px 80px rgba(25,211,197,.16)}
+.stack-meta{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.stack-meta span{color:var(--blue);font-weight:800;letter-spacing:.16em;font-size:13px}
+.stack-meta b{background:var(--grad);color:#fff;border-radius:999px;padding:5px 14px;font-size:12px}
+.stack-left h3{font-size:clamp(28px,3.4vw,40px);margin:6px 0 10px;letter-spacing:-.01em}
+.stack-left p{font-size:17px;max-width:520px}
+.stack-right{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:20px;padding:26px}
+.stack-right ul{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:15px}
+.stack-right li{color:var(--muted);line-height:1.5;padding-left:32px;position:relative}
+.stack-right li::before{content:'✓';position:absolute;left:0;top:0;width:21px;height:21px;border-radius:50%;border:1.5px solid var(--teal);color:var(--teal);display:grid;place-items:center;font-size:12px;font-weight:900}
+@media(max-width:860px){.stack-card{grid-template-columns:1fr;padding:28px 24px;min-height:0}.stack-wrap{top:92px!important}}
