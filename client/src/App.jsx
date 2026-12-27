@@ -236,21 +236,6 @@ export default function App() {
       </section>
 
 
-      {/* COMMAND CENTER + AI */}
-      <section className="section split">
-        <Reveal><Tilt className="card command">
-          <small>Command Center · Sample data</small><h3>Your whole hospital, on one screen.</h3>
-          <div className="kpis">
-            <div><span>OPD visits</span><b>248</b></div><div><span>Occupancy</span><b>76%</b></div>
-            <div><span>Reports pending</span><b>18</b></div><div><span>Collections</span><b>₹2.45L</b></div>
-          </div>
-          <div className="bars">{[35, 55, 42, 70, 62, 88, 76, 95].map((h, i) => <i key={i} style={{ height: `${h}%`, animationDelay: `${i * 120}ms` }} />)}</div>
-          <p>AI drafts. Your team decides — every AI-assisted draft waits for human approval.</p>
-        </Tilt></Reveal>
-        <div>
-          <SectionHead kicker="AI + Automation" title="Smarter hospitals. Powered by AI. Built for doctors." text="Automation removes repetitive work so clinical teams spend attention on patients, not paperwork." />
-        </div>
-      </section>
 
 
       {/* PRODUCTS + GALLERY */}
