@@ -113,7 +113,10 @@ export default function App() {
   }, []);
 
   const by = (type) => content.filter(c => c.type === type).sort((a, b) => (a.order || 0) - (b.order || 0));
-  const go = (id) => { location.hash = 'home'; setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }), 60); };
+  const pageOf = { about: 'about', modules: 'features', journey: 'features', products: 'product', team: 'team', reviews: 'case-studies', faq: 'faq', demo: 'contact' };
+  const go = (id) => { location.hash = pageOf[id] || id; setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }), 80); };
+  const page = (name) => { location.hash = name; };
+  useEffect(() => { document.body.dataset.route = route; }, [route]);
 
   if (route === 'admin') return <Admin />;
 
@@ -121,22 +124,31 @@ export default function App() {
     <div className="site">
       <div className="bg-orbs"><i /><i /><i /></div>
       <header className="nav">
-        <a className="logo" href="#home"><span className="logo-mark">M+</span> MedoNext <small>HMS</small></a>
+        <a className="logo" href="#home"><span className="logo-mark">M+</span><span className="logo-text">MedoNext<small>Hospital Management System</small></span></a>
         <button className="burger" onClick={() => setMenu(!menu)} aria-label="Menu">☰</button>
         <nav className={menu ? 'open' : ''}>
-          <button onClick={() => go('about')}>About</button>
-          <button onClick={() => go('modules')}>Modules</button>
-          <button onClick={() => go('journey')}>Journey</button>
-          <button onClick={() => go('products')}>Products</button>
-          <button onClick={() => go('reviews')}>Reviews</button>
-          <button onClick={() => go('faq')}>FAQ</button>
-          <a href="#admin">Admin Login</a>
-          <button className="btn small" onClick={() => go('demo')}>Book a Live Demo</button>
+          <button className={route === 'home' ? 'active' : ''} onClick={() => page('home')}>Home</button>
+          <button className={route === 'about' ? 'active' : ''} onClick={() => page('about')}>About Us</button>
+          <button className={route === 'product' ? 'active' : ''} onClick={() => page('product')}>Product</button>
+          <button className={route === 'case-studies' ? 'active' : ''} onClick={() => page('case-studies')}>Case Studies</button>
+          <button className={route === 'careers' ? 'active' : ''} onClick={() => page('careers')}>Careers</button>
+          <div className="more-menu">
+            <button>More <span>⌄</span></button>
+            <div className="dropdown">
+              <button onClick={() => page('team')}>Our Team</button>
+              <button onClick={() => page('contact')}>Contact</button>
+              <button onClick={() => page('features')}>Features Overview</button>
+              <button onClick={() => page('faq')}>FAQs</button>
+              <button onClick={() => page('privacy')}>Privacy Policy</button>
+              <a href="#admin">Admin Login</a>
+            </div>
+          </div>
+          <button className="btn small demo-btn" onClick={() => page('contact')}>▣ Book Free Demo</button>
         </nav>
       </header>
 
       {/* HERO */}
-      <section className="hero">
+      <section className="hero pg pg-home">
         <Reveal className="hero-copy">
           <h1>Run the whole hospital<br /><em>from one screen.</em></h1>
           <p>Reception, OPD, IPD, laboratory, pharmacy, billing and discharge — every department works on one connected patient record. Less typing, shorter queues, complete control for hospital management.</p>
@@ -162,7 +174,7 @@ export default function App() {
       </section>
 
       {/* HOSPITAL LOGO MARQUEE */}
-      <section className="marquee-wrap">
+      <section className="marquee-wrap pg pg-home pg-case-studies">
         <p>Trusted by 500+ doctors, hospitals and clinics</p>
         <div className="marquee"><div className="track">
           {[...by('hospital'), ...by('hospital')].map((h, i) => (
@@ -173,7 +185,7 @@ export default function App() {
 
 
       {/* ABOUT / WHY MEDONEXT */}
-      <section id="about" className="section">
+      <section id="about" className="section pg pg-about">
         <SectionHead kicker="About MedoNext" title="Why hospitals choose MedoNext" text="MedoNext HMS by Gour Software & Service, Indore is built for Indian hospitals and clinics — fast OPD flow, clear billing, connected departments and support from people who understand hospital work." />
         <div className="grid3">
           {[['One patient, one record', 'Registration se discharge tak ek hi record. Dobara typing nahi, lost paper nahi, har department ko sahi jaankari turant milti hai.'],
@@ -188,7 +200,7 @@ export default function App() {
 
 
       {/* IMPACT — Sheryians-style big heading + tall image cards */}
-      <section className="section impact">
+      <section className="section impact pg pg-home">
         <Reveal className="impact-head">
           <span className="impact-tag">IMPACT</span>
           <h2>How We Are Doing It Faster<br />And Better Than Others!</h2>
@@ -207,13 +219,13 @@ export default function App() {
       </section>
 
       {/* MODULES */}
-      <section id="modules" className="section">
+      <section id="modules" className="section pg pg-features pg-home">
         <SectionHead kicker="Modules" title="Every department. One connected system." text="Nine modules share one patient record — a prescription in OPD reaches pharmacy, lab orders reach diagnostics, and every charge reaches billing without re-entry. Hover any card: it tilts in 3D." />
         <div className="grid3">{by('module').map((m, i) => <Reveal key={m._id || m.title} delay={(i % 3) * 80}><ImageCard item={m} /></Reveal>)}</div>
       </section>
 
       {/* PATIENT JOURNEY */}
-      <section id="journey" className="section">
+      <section id="journey" className="section pg pg-features">
         <SectionHead kicker="Patient Journey" title="Scroll down. Walk through the hospital." text="One patient record moves through every department. No repeated typing. No lost paper. No blind spots." />
         <div className="journey-stack">
           {journey.map(([t, d, points], i) => (
@@ -239,7 +251,7 @@ export default function App() {
 
 
       {/* PRODUCTS + GALLERY */}
-      <section id="products" className="section">
+      <section id="products" className="section pg pg-product">
         <SectionHead kicker="Product Family" title="Built for hospitals. A family for every facility." text="Gour Software & Service, Indore — building hospital software with two decades of domain experience." />
         <div className="grid3">{by('product').map((p, i) => <Reveal key={p._id || p.title} delay={(i % 3) * 80}><ImageCard item={p} /></Reveal>)}</div>
         <div className="grid2 gallery">{by('gallery').map((g, i) => <Reveal key={g._id || g.title} delay={(i % 2) * 80}><ImageCard item={g} tall /></Reveal>)}</div>
@@ -247,7 +259,7 @@ export default function App() {
 
 
       {/* IMPLEMENTATION */}
-      <section className="section">
+      <section className="section pg pg-product pg-about">
         <SectionHead kicker="Implementation" title="Live in days, not months." text="Our team sets up your departments, trains your staff and stays with you after go-live — so the software is actually used, not just installed." />
         <div className="grid4">
           {[['1 · Understand', 'We study your beds, departments, billing flow and current registers or software.'],
@@ -259,7 +271,7 @@ export default function App() {
       </section>
 
       {/* PRICING */}
-      <section className="section">
+      <section className="section pg pg-product">
         <SectionHead kicker="Pricing" title="Priced for your hospital. Quoted in writing." text="No invented figure on this page. Your quote is built from three things, discussed openly in the demo." />
         <div className="grid3">
           {[['Beds & facility size', 'A small nursing home and a large multi-specialty hospital do not need the same setup.'],
@@ -271,7 +283,7 @@ export default function App() {
       </section>
 
       {/* TEAM */}
-      <section id="team" className="section">
+      <section id="team" className="section pg pg-team pg-about">
         <SectionHead kicker="Team" title="People behind the product" text="Board members and the developer, sales & marketing team behind MedoNext. Managed from the admin CMS." />
         <div className="grid4">
           {by('team').map((t, i) => (
@@ -284,7 +296,7 @@ export default function App() {
       </section>
 
       {/* REVIEWS */}
-      <section id="reviews" className="section">
+      <section id="reviews" className="section pg pg-case-studies pg-home">
         <SectionHead kicker="Reviews" title="What hospital teams say" text="New reviews are saved as draft in the CMS and go live only after admin approval." />
         <div className="review-marquee">
           {[reviews.filter((_, i) => i % 2 === 0), reviews.filter((_, i) => i % 2 === 1)].map((row, r) => (
@@ -306,13 +318,13 @@ export default function App() {
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="section narrow">
+      <section id="faq" className="section narrow pg pg-faq">
         <SectionHead kicker="FAQ" title="Questions, answered plainly." />
         {faqs.map(([q, a]) => <Reveal key={q}><details className="faq"><summary>{q}</summary><p>{a}</p></details></Reveal>)}
       </section>
 
       {/* DEMO */}
-      <section id="demo" className="section split demo">
+      <section id="demo" className="section split demo pg pg-contact">
         <div>
           <SectionHead kicker="Book a Demo" title="See your hospital running on MedoNext." text="Tell us a little about your facility. We will walk through your own workflow — reception to discharge — and answer pricing in writing." />
           <ol className="next-steps">
@@ -323,6 +335,44 @@ export default function App() {
           <p className="contact">Prefer to talk first? <a href="mailto:support@medonext.com">support@medonext.com</a> · <a href="tel:+917489956343">+91 74899 56343</a> (Mon–Fri, 10am–7pm)<br />Gour Software & Service, Indore</p>
         </div>
         <DemoForm />
+      </section>
+
+
+      {/* CAREERS PAGE */}
+      <section className="section pg pg-careers">
+        <SectionHead kicker="Careers" title="Build hospital software that hospitals actually use." text="Join Gour Software & Service, Indore. We hire people who like solving real hospital problems — OPD queues, billing, pharmacy, lab and everything in between." />
+        <div className="grid3">
+          {[['Full-Stack Developer', 'React, Node.js, Express & MongoDB. Build modules used by hospitals every day.', 'Indore · Full-time'],
+            ['Implementation & Support Executive', 'Train hospital staff, handle go-live and support customers on call & WhatsApp.', 'Indore · Full-time'],
+            ['Sales & Demo Executive', 'Give live product demos, understand hospital needs and close written quotes.', 'Indore · Full-time']]
+            .map(([t, d, m]) => <Reveal key={t}><Tilt className="card mini big"><small>{m}</small><h3>{t}</h3><p>{d}</p><a className="btn small" href={`mailto:support@medonext.com?subject=${encodeURIComponent('Application: ' + t)}`}>Apply by Email →</a></Tilt></Reveal>)}
+        </div>
+        <Reveal className="center"><p>Don't see your role? Write to <a href="mailto:support@medonext.com">support@medonext.com</a> with your resume.</p></Reveal>
+      </section>
+
+      {/* CONTACT PAGE */}
+      <section className="section pg pg-contact contact-page">
+        <span className="pill">Contact · Answers, simplified. →</span>
+        <h2 className="contact-title">Let's Talk.<br />We're All Ears.</h2>
+        <p className="contact-sub">Whether you've got a burning question, a big idea, or just want to say hi — we're ready.</p>
+        <div className="contact-grid">
+          <div><h3>✉ Email us</h3><p><a href="mailto:support@medonext.com">support@medonext.com</a><br />We reply within 24 hours.</p></div>
+          <div><h3>☎ Give us a ring</h3><p><a href="tel:+917489956343">+91 74899 56343</a><br />Available Mon–Fri, 10am–7pm</p></div>
+          <div><h3>⌂ Corporate Office</h3><p>Singapore Township Annex, Main Road, Talawali Chanda, Mangliya, Indore, Madhya Pradesh 453771</p></div>
+          <div><h3>⌂ Marketing Office</h3><p>213, BM Tower, Sapna Sangeeta Rd, Old Agrawal Nagar, Indore, Madhya Pradesh 452001</p></div>
+        </div>
+      </section>
+
+      {/* PRIVACY PAGE */}
+      <section className="section narrow pg pg-privacy">
+        <SectionHead kicker="Privacy Policy" title="Privacy Policy" text="How MedoNext HMS and Gour Software & Service handle your information." />
+        <div className="policy">
+          <h3>Information we collect</h3><p>Demo request details (name, hospital, phone, email, city), account details for authorised users, and hospital operational data entered by our customers into MedoNext HMS.</p>
+          <h3>How we use it</h3><p>To contact you about your demo, provide and support the software, train your staff, and improve our products. We do not sell personal information.</p>
+          <h3>Patient records & consent</h3><p>Patient records belong to the hospital and the patient. Records are shared only with patient consent, and role-based access controls who can see what.</p>
+          <h3>Data security</h3><p>Encrypted connections, role-based access, activity monitoring and automated backups protect your data.</p>
+          <h3>Contact</h3><p>Questions about privacy: <a href="mailto:support@medonext.com">support@medonext.com</a> · +91 74899 56343 · Gour Software &amp; Service, Indore.</p>
+        </div>
       </section>
 
       <footer className="big-footer">
