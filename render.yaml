@@ -1,0 +1,24 @@
+# Render Blueprint: one web service serves the React build + Express API.
+# In Render: New > Blueprint > connect this repo (or use these settings manually
+# in a Web Service). Set the secret env vars in the Render dashboard.
+services:
+  - type: web
+    name: medonext-hms
+    runtime: node
+    plan: free
+    buildCommand: npm install --prefix server && npm install --prefix client && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: MONGO_URI
+        sync: false # paste MongoDB Atlas connection string in Render dashboard
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_NAME
+        value: MedoNext Admin
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false # strong password; admin is auto-created on first boot
