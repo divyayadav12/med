@@ -2,7 +2,7 @@ const express = require('express');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const { Admin, Lead, Review, ContentItem } = require('../models');
-const { dbReady } = require('../config/db');
+const { dbReady, dbError } = require('../config/db');
 const { requireAdmin } = require('../middleware/auth');
 const seed = require('../data/seedData');
 
@@ -25,7 +25,7 @@ const sign = (admin) => jwt.sign(
 );
 
 /* ---------- Public ---------- */
-router.get('/health', (req, res) => res.json({ ok: true, database: dbReady() ? 'mongodb-mongoose' : 'demo-memory', time: new Date() }));
+router.get('/health', (req, res) => res.json({ ok: true, database: dbReady() ? 'mongodb-mongoose' : 'demo-memory', dbError: dbReady() ? '' : dbError(), time: new Date() }));
 
 router.get('/content', async (req, res, next) => {
   try {
