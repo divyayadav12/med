@@ -15,7 +15,8 @@ app.use(express.json({ limit: '2mb' }));
 app.use('/api', api);
 
 // In production, Express serves the built React app.
-const clientDist = path.join(__dirname, '..', '..', 'client', 'dist');
+const clientDist = [path.join(__dirname, '..', '..', 'client', 'dist'), path.join(__dirname, '..', '..', 'dist')]
+  .find((dir) => fs.existsSync(path.join(dir, 'index.html')));
 if (fs.existsSync(clientDist)) {
   app.use(express.static(clientDist));
   app.get('*', (req, res, next) => req.path.startsWith('/api') ? next() : res.sendFile(path.join(clientDist, 'index.html')));
