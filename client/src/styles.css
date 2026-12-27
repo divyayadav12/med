@@ -400,3 +400,11 @@ th{color:#0e7490}td select{background:#fff;color:#0f172a;border-color:#cbd5e1}
 /* Navbar hides on scroll down, shows on scroll up */
 .nav{transition:transform .45s ease,opacity .45s ease}
 .nav-hidden{transform:translateY(-170%);opacity:0;pointer-events:none}
+
+/* Hero background image (hospital, Apollo-style) */
+.hero{position:relative;width:100vw;margin-left:calc(50% - 50vw);margin-top:18px;padding:110px max(24px,calc(50vw - 620px)) 120px;min-height:88vh;align-content:center;background:linear-gradient(90deg,rgba(2,20,32,.88) 0%,rgba(2,32,48,.72) 48%,rgba(2,32,48,.28) 100%),url('https://images.unsplash.com/photo-1551601651-2a8555f1a136?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat}
+.hero h1{color:#fff}.hero h1 em{color:#5eead4}
+.hero-copy p{color:#e2e8f0}
+.hero .badges span{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff;backdrop-filter:blur(6px)}
+.hero .note{color:#cbd5e1}
+.hero .btn.ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.5);backdrop-filter:blur(6px)}

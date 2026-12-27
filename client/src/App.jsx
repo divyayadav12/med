@@ -108,8 +108,16 @@ export default function App() {
   useEffect(() => {
     const onHash = () => { setRoute(location.hash.replace('#', '') || 'home'); setMenu(false); window.scrollTo({ top: 0 }); };
     addEventListener('hashchange', onHash);
-    let lastY = window.scrollY;
-    const onScroll = () => { const y = window.scrollY; setNavHidden(y > 140 && y > lastY + 4); if (y < lastY - 4 || y <= 140) setNavHidden(false); lastY = y; };
+    let lastY = window.scrollY; let acc = 0; let hidden = false;
+    const onScroll = () => {
+      const y = window.scrollY; const dy = y - lastY; lastY = y;
+      if (y <= 120) { acc = 0; if (hidden) { hidden = false; setNavHidden(false); } return; }
+      if ((dy > 0 && !hidden) || (dy < 0 && hidden)) {
+        acc += dy;
+        if (!hidden && acc > 90) { hidden = true; acc = 0; setNavHidden(true); }
+        else if (hidden && acc < -90) { hidden = false; acc = 0; setNavHidden(false); }
+      } else acc = 0;
+    };
     addEventListener('scroll', onScroll, { passive: true });
     api('/content').then(d => Array.isArray(d) && d.length && setContent(d)).catch(() => {});
     api('/reviews').then(d => Array.isArray(d) && d.length && setReviews(d)).catch(() => {});
