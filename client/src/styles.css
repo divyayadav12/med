@@ -291,3 +291,7 @@ h1 em,.step-no,.stat b,.stack-meta span,.pill,.kicker{color:#fff}
 .team-card img{border-color:rgba(255,255,255,.5)}
 .form-msg{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.45);color:#fff}
 th{color:#fff}
+
+/* No visible scrollbar lines — cards still scroll */
+.section .grid3,.section .grid4,.section .grid2,.impact-grid,.journey,.marquee{scrollbar-width:none;-ms-overflow-style:none}
+.section .grid3::-webkit-scrollbar,.section .grid4::-webkit-scrollbar,.section .grid2::-webkit-scrollbar,.impact-grid::-webkit-scrollbar,.journey::-webkit-scrollbar,.marquee::-webkit-scrollbar{display:none;width:0;height:0}
