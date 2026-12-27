@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 
 async function connectDB() {
-  const uri = process.env.MONGO_URI;
+  const uri = process.env.MONGO_URI || process.env.MONGODB_URI;
   if (!uri) {
     console.warn('[db] MONGO_URI not set — running in demo/memory mode. Set it in server/.env for Mongoose persistence.');
     return false;
