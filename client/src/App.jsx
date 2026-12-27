@@ -129,6 +129,25 @@ export default function App() {
   const go = (id) => { location.hash = pageOf[id] || id; setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }), 80); };
   const page = (name) => { location.hash = name; };
   useEffect(() => { document.body.dataset.route = route; }, [route]);
+  useEffect(() => {
+    const rows = [...document.querySelectorAll('.section .grid3,.section .grid4,.section .grid2,.impact-grid')];
+    const state = rows.map(el => ({ el, dir: 1, pause: false }));
+    state.forEach(st => {
+      st.el.addEventListener('mouseenter', () => st.pause = true);
+      st.el.addEventListener('mouseleave', () => st.pause = false);
+      st.el.addEventListener('touchstart', () => st.pause = true, { passive: true });
+      st.el.addEventListener('touchend', () => setTimeout(() => st.pause = false, 2500), { passive: true });
+    });
+    const timer = setInterval(() => {
+      state.forEach(st => {
+        if (st.pause || st.el.scrollWidth <= st.el.clientWidth + 10) return;
+        st.el.scrollLeft += st.dir * 0.7;
+        if (st.el.scrollLeft >= st.el.scrollWidth - st.el.clientWidth - 2) st.dir = -1;
+        if (st.el.scrollLeft <= 0) st.dir = 1;
+      });
+    }, 24);
+    return () => clearInterval(timer);
+  }, [route, content]);
 
   if (route === 'admin') return <Admin />;
 
@@ -564,7 +583,7 @@ function Admin() {
           <td><button className="danger" onClick={() => act(() => api(`/admin/leads/${l._id}`, { method: 'DELETE' }))}>Delete</button></td></tr>)}
           {!leads.length && <tr><td colSpan="7">No demo leads yet. Submit the Book a Demo form on the website.</td></tr>}</tbody></table></div>}
 
-      {tab === 'reviews' && <div className="grid3">{reviews.map(r => <div className="card mini" key={r._id}>
+      {tab === 'reviews' && <div className="admin-grid">{reviews.map(r => <div className="card mini" key={r._id}>
         <div className="stars">{'★'.repeat(r.rating)}</div><p>“{r.message}”</p><h3>{r.name}</h3><small>{r.role} · {r.approved ? 'Live' : 'Draft — pending approval'}</small>
         <div className="cta"><button className="btn small" onClick={() => act(() => api(`/admin/reviews/${r._id}`, { method: 'PATCH', body: JSON.stringify({ approved: !r.approved }) }))}>{r.approved ? 'Unpublish' : 'Approve & publish'}</button>
         <button className="danger" onClick={() => act(() => api(`/admin/reviews/${r._id}`, { method: 'DELETE' }))}>Delete</button></div></div>)}</div>}
@@ -583,7 +602,7 @@ function Admin() {
           <label>Description<textarea rows="2" value={draft.description} onChange={e => setDraft({ ...draft, description: e.target.value })} /></label>
           <button className="btn">Add card</button>
         </form>
-        <div className="grid3">{content.map(c => <div className="card mini" key={c._id}>
+        <div className="admin-grid">{content.map(c => <div className="card mini" key={c._id}>
           {c.image && <img className="thumb" src={c.image} alt="" onError={e => e.currentTarget.remove()} />}
           <small>{c.type}</small><h3>{c.title}</h3><p>{c.description}</p>
           <button className="danger" onClick={() => act(() => api(`/admin/content/${c._id}`, { method: 'DELETE' }))}>Delete card</button>

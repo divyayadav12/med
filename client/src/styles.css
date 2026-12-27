@@ -408,3 +408,15 @@ th{color:#0e7490}td select{background:#fff;color:#0f172a;border-color:#cbd5e1}
 .hero .badges span{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff;backdrop-filter:blur(6px)}
 .hero .note{color:#cbd5e1}
 .hero .btn.ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.5);backdrop-filter:blur(6px)}
+
+/* Smaller cards, 4 in a line, faces fixed */
+.section .grid3>*,.section .grid2>*,.section .grid4>*{flex-basis:min(272px,80vw)}
+.card img,.image-card img,.thumb{object-position:center top}
+.team-card img{width:78px;height:78px;object-position:center top}
+.admin-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.admin-grid .card{padding:16px}
+.admin-grid .thumb{width:100%;height:108px;object-fit:cover;object-position:center top;border-radius:12px;margin-bottom:10px}
+.admin-grid h3{font-size:16px;margin:4px 0}
+.admin-grid p{font-size:13px}
+@media(max-width:1100px){.admin-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.admin-grid{grid-template-columns:repeat(2,1fr)}}
