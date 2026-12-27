@@ -233,11 +233,6 @@ export default function App() {
             </div>
           ))}
         </div>
-        <div className="stats">
-          {[['OPD visits today (sample)', 248, ''], ['Bed occupancy (sample)', 76, '%'], ['Lab reports pending (sample)', 18, ''], ['Doctors & facilities', 500, '+']].map(([l, n, s]) => (
-            <Reveal key={l}><div className="stat"><b><Counter to={n} suffix={s} /></b><span>{l}</span></div></Reveal>
-          ))}
-        </div>
       </section>
 
 
