@@ -257,16 +257,6 @@ export default function App() {
         </div>
       </section>
 
-      {/* COMPLIANCE */}
-      <section className="section">
-        <SectionHead kicker="Trust & Compliance" title="ABHA at registration. Records with consent." text="Compliance is a workflow, not a badge wall — ABDM Enabled flow with HIPAA, HL7, NABH and JCI aligned processes, verified at the demo." />
-        <div className="grid3">
-          {[['Register & link ABHA', 'ABHA creation and linking at registration, so the record starts connected from the first visit.'],
-            ['Consent before sharing', 'Records move only with patient consent. Role-based access decides who sees what.'],
-            ['Share the record', 'Digital records travel with the patient across departments and follow-up visits.']]
-            .map(([t, d], i) => <Reveal key={t} delay={i * 80}><Tilt className="card mini big"><span className="step-no">0{i + 1}</span><h3>{t}</h3><p>{d}</p></Tilt></Reveal>)}
-        </div>
-      </section>
 
       {/* PRODUCTS + GALLERY */}
       <section id="products" className="section">
