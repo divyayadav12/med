@@ -38,7 +38,7 @@ npm run dev:client
 
 ## Admin
 - URL: `http://localhost:5173/#admin`
-- Default demo login: `admin@medonext.com` / `Admin@123`
+- Admin login is set through ADMIN_EMAIL / ADMIN_PASSWORD environment variables.
 - **Change the password in `server/.env` and re-run `npm run seed` before going live.**
 - Admin can: view stats, manage demo leads (status/delete), approve/publish reviews,
   and add/delete content cards (modules, products, team, hospitals, gallery).
