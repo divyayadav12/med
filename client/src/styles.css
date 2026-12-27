@@ -396,3 +396,7 @@ th{color:#0e7490}td select{background:#fff;color:#0f172a;border-color:#cbd5e1}
 .contact-grid{text-align:left;margin-left:auto;margin-right:auto}
 .section>.pill{display:block;width:max-content;margin:0 auto}
 .policy h3{text-align:center}
+
+/* Navbar hides on scroll down, shows on scroll up */
+.nav{transition:transform .45s ease,opacity .45s ease}
+.nav-hidden{transform:translateY(-170%);opacity:0;pointer-events:none}

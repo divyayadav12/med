@@ -103,13 +103,17 @@ export default function App() {
   const [content, setContent] = useState(fallback.content);
   const [reviews, setReviews] = useState(fallback.reviews);
   const [menu, setMenu] = useState(false);
+  const [navHidden, setNavHidden] = useState(false);
 
   useEffect(() => {
     const onHash = () => { setRoute(location.hash.replace('#', '') || 'home'); setMenu(false); window.scrollTo({ top: 0 }); };
     addEventListener('hashchange', onHash);
+    let lastY = window.scrollY;
+    const onScroll = () => { const y = window.scrollY; setNavHidden(y > 140 && y > lastY + 4); if (y < lastY - 4 || y <= 140) setNavHidden(false); lastY = y; };
+    addEventListener('scroll', onScroll, { passive: true });
     api('/content').then(d => Array.isArray(d) && d.length && setContent(d)).catch(() => {});
     api('/reviews').then(d => Array.isArray(d) && d.length && setReviews(d)).catch(() => {});
-    return () => removeEventListener('hashchange', onHash);
+    return () => { removeEventListener('hashchange', onHash); removeEventListener('scroll', onScroll); };
   }, []);
 
   const by = (type) => content.filter(c => c.type === type).sort((a, b) => (a.order || 0) - (b.order || 0));
@@ -123,7 +127,7 @@ export default function App() {
   return (
     <div className="site">
       <div className="bg-orbs"><i /><i /><i /></div>
-      <header className="nav">
+      <header className={`nav ${navHidden && !menu ? 'nav-hidden' : ''}`}>
         <a className="logo" href="#home"><span className="logo-mark">M+</span><span className="logo-text">MedoNext<small>Hospital Management System</small></span></a>
         <button className="burger" onClick={() => setMenu(!menu)} aria-label="Menu">☰</button>
         <nav className={menu ? 'open' : ''}>
