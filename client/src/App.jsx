@@ -124,11 +124,12 @@ export default function App() {
         <a className="logo" href="#home"><span className="logo-mark">M+</span> MedoNext <small>HMS</small></a>
         <button className="burger" onClick={() => setMenu(!menu)} aria-label="Menu">☰</button>
         <nav className={menu ? 'open' : ''}>
-          <button onClick={() => go('journey')}>Journey</button>
+          <button onClick={() => go('about')}>About</button>
           <button onClick={() => go('modules')}>Modules</button>
+          <button onClick={() => go('journey')}>Journey</button>
           <button onClick={() => go('products')}>Products</button>
-          <button onClick={() => go('team')}>Team</button>
           <button onClick={() => go('reviews')}>Reviews</button>
+          <button onClick={() => go('faq')}>FAQ</button>
           <a href="#admin">Admin Login</a>
           <button className="btn small" onClick={() => go('demo')}>Book a Live Demo</button>
         </nav>
@@ -137,9 +138,9 @@ export default function App() {
       {/* HERO */}
       <section className="hero">
         <Reveal className="hero-copy">
-          <span className="pill">Hospital Management System · ABDM Enabled workflow</span>
-          <h1>One hospital.<br /><em>One system.</em><br />Zero re-entry.</h1>
-          <p>From patient entry to discharge — reception, OPD, IPD, pharmacy, laboratory and billing run on one connected platform, so every patient moves faster and you see everything.</p>
+          <span className="pill">MedoNext HMS · ABDM Enabled workflow · Made in Indore</span>
+          <h1>Run the whole hospital<br /><em>from one screen.</em></h1>
+          <p>Reception, OPD, IPD, laboratory, pharmacy, billing and discharge — every department works on one connected patient record. Less typing, shorter queues, complete control for hospital management.</p>
           <div className="cta">
             <button className="btn" onClick={() => go('demo')}>Book a Live Demo →</button>
             <button className="btn ghost" onClick={() => go('modules')}>Explore the System</button>
@@ -171,6 +172,27 @@ export default function App() {
         </div></div>
       </section>
 
+
+      {/* ABOUT / WHY MEDONEXT */}
+      <section id="about" className="section">
+        <SectionHead kicker="About MedoNext" title="Why hospitals choose MedoNext" text="MedoNext HMS by Gour Software & Service, Indore is built for Indian hospitals and clinics — fast OPD flow, clear billing, connected departments and support from people who understand hospital work." />
+        <div className="grid3">
+          {[['One patient, one record', 'Registration se discharge tak ek hi record. Dobara typing nahi, lost paper nahi, har department ko sahi jaankari turant milti hai.'],
+            ['Faster OPD & billing', 'Smart token queue, doctor scheduling aur auto charge capture se patient waiting time aur billing leakage dono kam hote hain.'],
+            ['Management ko full control', 'Live dashboard par OPD, bed occupancy, collections, pending reports aur department performance — kabhi bhi, kahin se bhi.'],
+            ['Doctors ke liye easy screens', 'Prescription, lab order, discharge summary aur follow-up ek hi screen se. Staff training ke saath go-live support milta hai.'],
+            ['Mobile apps for every role', 'Doctor, patient aur management apps se appointments, reports, reminders aur approvals phone par hi ho jate hain.'],
+            ['Safe, compliant, backed up', 'Role-based access, activity logs, ABHA/ABDM workflow aur automated cloud backup ke saath aapka data surakshit rehta hai.']]
+            .map(([t, d], i) => <Reveal key={t} delay={(i % 3) * 80}><Tilt className="card mini big"><span className="step-no">0{i + 1}</span><h3>{t}</h3><p>{d}</p></Tilt></Reveal>)}
+        </div>
+      </section>
+
+      {/* MODULES */}
+      <section id="modules" className="section">
+        <SectionHead kicker="Modules" title="Every department. One connected system." text="Nine modules share one patient record — a prescription in OPD reaches pharmacy, lab orders reach diagnostics, and every charge reaches billing without re-entry. Hover any card: it tilts in 3D." />
+        <div className="grid3">{by('module').map((m, i) => <Reveal key={m._id || m.title} delay={(i % 3) * 80}><ImageCard item={m} /></Reveal>)}</div>
+      </section>
+
       {/* PATIENT JOURNEY */}
       <section id="journey" className="section">
         <SectionHead kicker="Patient Journey" title="Scroll sideways. Walk through the hospital." text="One patient record moves through every department. No repeated typing. No lost paper. No blind spots." />
@@ -189,11 +211,6 @@ export default function App() {
         </div>
       </section>
 
-      {/* MODULES */}
-      <section id="modules" className="section">
-        <SectionHead kicker="Modules" title="Every department. One connected system." text="Nine modules share one patient record — a prescription in OPD reaches pharmacy, lab orders reach diagnostics, and every charge reaches billing without re-entry. Hover any card: it tilts in 3D." />
-        <div className="grid3">{by('module').map((m, i) => <Reveal key={m._id || m.title} delay={(i % 3) * 80}><ImageCard item={m} /></Reveal>)}</div>
-      </section>
 
       {/* COMMAND CENTER + AI */}
       <section className="section split">
@@ -228,6 +245,19 @@ export default function App() {
         <SectionHead kicker="Product Family" title="Built for hospitals. A family for every facility." text="Gour Software & Service, Indore — building hospital software with two decades of domain experience." />
         <div className="grid3">{by('product').map((p, i) => <Reveal key={p._id || p.title} delay={(i % 3) * 80}><ImageCard item={p} /></Reveal>)}</div>
         <div className="grid2 gallery">{by('gallery').map((g, i) => <Reveal key={g._id || g.title} delay={(i % 2) * 80}><ImageCard item={g} tall /></Reveal>)}</div>
+      </section>
+
+
+      {/* IMPLEMENTATION */}
+      <section className="section">
+        <SectionHead kicker="Implementation" title="Live in days, not months." text="Our team sets up your departments, trains your staff and stays with you after go-live — so the software is actually used, not just installed." />
+        <div className="grid4">
+          {[['1 · Understand', 'We study your beds, departments, billing flow and current registers or software.'],
+            ['2 · Configure', 'Modules, users, roles, charges, pharmacy stock and lab tests are set up for your hospital.'],
+            ['3 · Train', 'Reception, doctors, nurses, pharmacy, lab and billing staff get role-wise hands-on training.'],
+            ['4 · Go live & support', 'Go-live handholding, phone/WhatsApp support and regular updates after launch.']]
+            .map(([t, d], i) => <Reveal key={t} delay={i * 70}><Tilt className="card mini big"><h3>{t}</h3><p>{d}</p></Tilt></Reveal>)}
+        </div>
       </section>
 
       {/* PRICING */}
@@ -268,7 +298,7 @@ export default function App() {
       </section>
 
       {/* FAQ */}
-      <section className="section narrow">
+      <section id="faq" className="section narrow">
         <SectionHead kicker="FAQ" title="Questions, answered plainly." />
         {faqs.map(([q, a]) => <Reveal key={q}><details className="faq"><summary>{q}</summary><p>{a}</p></details></Reveal>)}
       </section>
@@ -402,7 +432,7 @@ function Admin() {
           {msg && <p className="form-msg error">{msg}</p>}
           <button className="btn full">Login to CMS →</button>
         </form>
-        <small>Default demo login: admin@medonext.com / Admin@123 — change it in server/.env and run the seed before going live.</small>
+        <small>Only authorised MedoNext administrators can sign in here.</small>
       </Tilt>
     </div>
   );
