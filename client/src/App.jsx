@@ -187,6 +187,26 @@ export default function App() {
         </div>
       </section>
 
+
+      {/* IMPACT — Sheryians-style big heading + tall image cards */}
+      <section className="section impact">
+        <Reveal className="impact-head">
+          <span className="impact-tag">IMPACT</span>
+          <h2>How We Are Doing It Faster<br />And Better Than Others!</h2>
+        </Reveal>
+        <div className="impact-grid">
+          {by('gallery').slice(0, 3).map((g, i) => (
+            <Reveal key={g._id || g.title} delay={i * 100} className={i === 1 ? 'impact-mid' : ''}>
+              <Tilt className="impact-card">
+                <img src={g.image} alt={g.title} loading="lazy" onError={e => e.currentTarget.remove()} />
+                <span className="impact-arrow">↗</span>
+                <div className="impact-caption"><h3>{g.title}</h3><p>{g.description}</p></div>
+              </Tilt>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
       {/* MODULES */}
       <section id="modules" className="section">
         <SectionHead kicker="Modules" title="Every department. One connected system." text="Nine modules share one patient record — a prescription in OPD reaches pharmacy, lab orders reach diagnostics, and every charge reaches billing without re-entry. Hover any card: it tilts in 3D." />
@@ -317,11 +337,46 @@ export default function App() {
         <DemoForm />
       </section>
 
-      <footer>
-        <div className="logo"><span className="logo-mark">M+</span> MedoNext HMS</div>
-        <p>One patient. One record. One hospital, in control.</p>
-        <p><a href="mailto:support@medonext.com">support@medonext.com</a> · +91 74899 56343 · Gour Software & Service, Indore</p>
-        <p><a href="#admin">Admin Login</a> · Privacy: patient records are shared only with consent; demo details are used only to contact you about your demo.</p>
+      <footer className="big-footer">
+        <div className="footer-name" aria-hidden="true">MedoNext</div>
+        <div className="footer-grid">
+          <div className="footer-brand">
+            <div className="logo"><span className="logo-mark">M+</span> MedoNext <small>HMS</small></div>
+            <p>One patient. One record. One hospital, in control.</p>
+            <div className="socials">
+              <a href="mailto:support@medonext.com" aria-label="Email">✉</a>
+              <a href="tel:+917489956343" aria-label="Call">☎</a>
+              <a href="https://wa.me/917489956343" target="_blank" rel="noreferrer" aria-label="WhatsApp">◉</a>
+              <a href="#demo" onClick={e => { e.preventDefault(); go('demo'); }} aria-label="Book a demo">↗</a>
+            </div>
+          </div>
+          <div>
+            <h4>ABOUT</h4>
+            <button onClick={() => go('about')}>About Us</button>
+            <button onClick={() => go('modules')}>Modules</button>
+            <button onClick={() => go('journey')}>Patient Journey</button>
+            <button onClick={() => go('faq')}>FAQ</button>
+            <a href="#admin">Admin Login</a>
+          </div>
+          <div>
+            <h4>COMPANY</h4>
+            <button onClick={() => go('products')}>Our Products</button>
+            <button onClick={() => go('team')}>Our Team</button>
+            <button onClick={() => go('reviews')}>Reviews</button>
+            <button onClick={() => go('demo')}>Book a Live Demo</button>
+            <button onClick={() => go('demo')}>Get a Written Quote</button>
+          </div>
+          <div>
+            <h4>CONTACT</h4>
+            <p>Support: Mon–Fri, 10am–7pm<br /><a href="tel:+917489956343">+91 74899 56343</a></p>
+            <p><a href="mailto:support@medonext.com">support@medonext.com</a></p>
+            <p>Gour Software &amp; Service,<br />Indore, Madhya Pradesh</p>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} MedoNext HMS · Gour Software &amp; Service</span>
+          <span>Patient records are shared only with consent. Demo details are used only to contact you about your demo.</span>
+        </div>
       </footer>
     </div>
   );
