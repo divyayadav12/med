@@ -138,9 +138,8 @@ export default function App() {
       {/* HERO */}
       <section className="hero">
         <Reveal className="hero-copy">
-          <span className="pill">MedoNext HMS · ABDM Enabled workflow · Made in Indore</span>
-          <h1>Hospital chalana ab<br /><em>ek screen se asaan.</em></h1>
-          <p>Patient aaye, ilaaj ho, report mile, dawa mile, bill bane aur discharge ho — MedoNext har department ko ek hi patient record se jod deta hai. Staff ka kaam halka, patient ki line chhoti, management ki nazar har jagah.</p>
+          <h1>Run the whole hospital<br /><em>from one screen.</em></h1>
+          <p>Reception, OPD, IPD, laboratory, pharmacy, billing and discharge — every department works on one connected patient record. Less typing, shorter queues, complete control for hospital management.</p>
           <div className="cta">
             <button className="btn" onClick={() => go('demo')}>Book a Live Demo →</button>
             <button className="btn ghost" onClick={() => go('modules')}>Explore the System</button>
@@ -175,14 +174,14 @@ export default function App() {
 
       {/* ABOUT / WHY MEDONEXT */}
       <section id="about" className="section">
-        <SectionHead kicker="About MedoNext" title="MedoNext hi kyun? Kyunki hospital kagaz se nahi, system se chalta hai" text="Gour Software & Service, Indore dwara banaya gaya MedoNext HMS Indian hospitals ki asal problems samajhta hai — bheed bhari OPD, khoi hui reports, billing me gadbad aur departments ke beech taal-mel ki kami." />
+        <SectionHead kicker="About MedoNext" title="Why hospitals choose MedoNext" text="MedoNext HMS by Gour Software & Service, Indore is built for Indian hospitals and clinics — fast OPD flow, clear billing, connected departments and support from people who understand hospital work." />
         <div className="grid3">
-          {[['Ek patient, ek hi file', 'Naam ek baar likha, kaam har jagah hua. Reception se discharge tak wahi record chalta hai — na dobara typing, na file dhundhne ki tension.'],
-            ['OPD ki line, ab system ke haath', 'Token, doctor ki queue aur appointment — sab system sambhalta hai. Patient kam rukta hai, bill me ek bhi charge chhoot-ta nahi.'],
-            ['Owner ko har pal ki khabar', 'Kitne patient aaye, kitne bed bhare, kitni collection hui, kaunsi report ruki hai — dashboard par sab live, chahe aap hospital me ho ya ghar par.'],
-            ['Doctor ka time, ilaaj par', 'History dekho, prescription likho, test order karo — ek screen, teen kaam. Computer se ladne ka time khatam, patient ko dene ka time shuru.'],
-            ['Hospital ab jeb me bhi', 'Doctor, patient aur management — teeno ke liye mobile app. Appointment, report, reminder aur approval, sab phone par.'],
-            ['Data surakshit, niyam pure', 'Kisne kya dekha, sab record me. ABHA/ABDM workflow aur cloud backup ke saath data bhi safe, compliance bhi complete.']]
+          {[['One patient, one record', 'Registration se discharge tak ek hi record. Dobara typing nahi, lost paper nahi, har department ko sahi jaankari turant milti hai.'],
+            ['Faster OPD & billing', 'Smart token queue, doctor scheduling aur auto charge capture se patient waiting time aur billing leakage dono kam hote hain.'],
+            ['Management ko full control', 'Live dashboard par OPD, bed occupancy, collections, pending reports aur department performance — kabhi bhi, kahin se bhi.'],
+            ['Doctors ke liye easy screens', 'Prescription, lab order, discharge summary aur follow-up ek hi screen se. Staff training ke saath go-live support milta hai.'],
+            ['Mobile apps for every role', 'Doctor, patient aur management apps se appointments, reports, reminders aur approvals phone par hi ho jate hain.'],
+            ['Safe, compliant, backed up', 'Role-based access, activity logs, ABHA/ABDM workflow aur automated cloud backup ke saath aapka data surakshit rehta hai.']]
             .map(([t, d], i) => <Reveal key={t} delay={(i % 3) * 80}><Tilt className="card mini big"><span className="step-no">0{i + 1}</span><h3>{t}</h3><p>{d}</p></Tilt></Reveal>)}
         </div>
       </section>
@@ -209,13 +208,13 @@ export default function App() {
 
       {/* MODULES */}
       <section id="modules" className="section">
-        <SectionHead kicker="Modules" title="Har department apna kaam kare, jaankari sabko mile" text="Nau modules, lekin record ek hi. Doctor ne prescription likha to pharmacy ko mil gaya, test order hua to lab ko mil gaya, charge laga to billing me aa gaya — bina kisi ko dobara type kiye." />
+        <SectionHead kicker="Modules" title="Every department. One connected system." text="Nine modules share one patient record — a prescription in OPD reaches pharmacy, lab orders reach diagnostics, and every charge reaches billing without re-entry. Hover any card: it tilts in 3D." />
         <div className="grid3">{by('module').map((m, i) => <Reveal key={m._id || m.title} delay={(i % 3) * 80}><ImageCard item={m} /></Reveal>)}</div>
       </section>
 
       {/* PATIENT JOURNEY */}
       <section id="journey" className="section">
-        <SectionHead kicker="Patient Journey" title="Patient ke saath-saath, poore hospital ka safar" text="Scroll karte jao aur dekho — ek patient reception se discharge tak kaise bina ruke, bina kagaz khoye, har department se guzarta hai." />
+        <SectionHead kicker="Patient Journey" title="Scroll down. Walk through the hospital." text="One patient record moves through every department. No repeated typing. No lost paper. No blind spots." />
         <div className="journey-stack">
           {journey.map(([t, d, points], i) => (
             <div className="stack-wrap" key={t} style={{ top: `${104 + i * 16}px`, zIndex: i + 1 }}>
@@ -254,13 +253,13 @@ export default function App() {
           <p>AI drafts. Your team decides — every AI-assisted draft waits for human approval.</p>
         </Tilt></Reveal>
         <div>
-          <SectionHead kicker="AI + Automation" title="AI kaam karega, faisla doctor karega" text="Dohrane wala kaam machine ke zimme, ilaaj ka faisla insaan ke haath. Isi soch se MedoNext ka automation bana hai." />
+          <SectionHead kicker="AI + Automation" title="Smarter hospitals. Powered by AI. Built for doctors." text="Automation removes repetitive work so clinical teams spend attention on patients, not paperwork." />
         </div>
       </section>
 
       {/* COMPLIANCE */}
       <section className="section">
-        <SectionHead kicker="Trust & Compliance" title="ABHA se shuruaat, consent se sharing" text="Compliance sirf certificate ki deewar nahi hai — ye roz ke kaam ka tareeka hai. ABDM Enabled flow, HIPAA, HL7, NABH aur JCI aligned process, demo me sab verify karke dikhayenge." />
+        <SectionHead kicker="Trust & Compliance" title="ABHA at registration. Records with consent." text="Compliance is a workflow, not a badge wall — ABDM Enabled flow with HIPAA, HL7, NABH and JCI aligned processes, verified at the demo." />
         <div className="grid3">
           {[['Register & link ABHA', 'ABHA creation and linking at registration, so the record starts connected from the first visit.'],
             ['Consent before sharing', 'Records move only with patient consent. Role-based access decides who sees what.'],
@@ -271,7 +270,7 @@ export default function App() {
 
       {/* PRODUCTS + GALLERY */}
       <section id="products" className="section">
-        <SectionHead kicker="Product Family" title="Chhoti clinic ho ya bada hospital — sabke liye kuch hai" text="Gour Software & Service, Indore ke 20 saal ke tajurbe se bana product parivaar — HMS, Laboratory, Pharmacy, Clinic, Blood Bank aur Smart HR." />
+        <SectionHead kicker="Product Family" title="Built for hospitals. A family for every facility." text="Gour Software & Service, Indore — building hospital software with two decades of domain experience." />
         <div className="grid3">{by('product').map((p, i) => <Reveal key={p._id || p.title} delay={(i % 3) * 80}><ImageCard item={p} /></Reveal>)}</div>
         <div className="grid2 gallery">{by('gallery').map((g, i) => <Reveal key={g._id || g.title} delay={(i % 2) * 80}><ImageCard item={g} tall /></Reveal>)}</div>
       </section>
@@ -279,7 +278,7 @@ export default function App() {
 
       {/* IMPLEMENTATION */}
       <section className="section">
-        <SectionHead kicker="Implementation" title="Software lagana asaan hai, chalana hum sikha denge" text="Sirf install karke gayab nahi hote. Setup, staff training aur go-live ke baad ka support — taaki software almari me nahi, roz ke kaam me chale." />
+        <SectionHead kicker="Implementation" title="Live in days, not months." text="Our team sets up your departments, trains your staff and stays with you after go-live — so the software is actually used, not just installed." />
         <div className="grid4">
           {[['1 · Understand', 'We study your beds, departments, billing flow and current registers or software.'],
             ['2 · Configure', 'Modules, users, roles, charges, pharmacy stock and lab tests are set up for your hospital.'],
@@ -291,7 +290,7 @@ export default function App() {
 
       {/* PRICING */}
       <section className="section">
-        <SectionHead kicker="Pricing" title="Daam wahi, jo aapke hospital ke hisaab se bane" text="Page par hawa-hawai rate nahi likhte. Aapki keemat teen cheezon se banti hai aur likhit me milti hai — demo me khul kar baat hogi." />
+        <SectionHead kicker="Pricing" title="Priced for your hospital. Quoted in writing." text="No invented figure on this page. Your quote is built from three things, discussed openly in the demo." />
         <div className="grid3">
           {[['Beds & facility size', 'A small nursing home and a large multi-specialty hospital do not need the same setup.'],
             ['Departments & modules', 'Switch on only the modules your departments will actually use.'],
@@ -303,7 +302,7 @@ export default function App() {
 
       {/* TEAM */}
       <section id="team" className="section">
-        <SectionHead kicker="Team" title="Parday ke peeche ke log" text="Board members se lekar developer aur sales team tak — MedoNext ke peeche asal log hain, jinse aap baat kar sakte hain." />
+        <SectionHead kicker="Team" title="People behind the product" text="Board members and the developer, sales & marketing team behind MedoNext. Managed from the admin CMS." />
         <div className="grid4">
           {by('team').map((t, i) => (
             <Reveal key={t._id || t.title} delay={(i % 4) * 70}><Tilt className="card team-card">
@@ -316,7 +315,7 @@ export default function App() {
 
       {/* REVIEWS */}
       <section id="reviews" className="section">
-        <SectionHead kicker="Reviews" title="Jinke hospital me chalta hai, unhi ki zubaani" text="Har review pehle admin ke paas jata hai, approval ke baad hi site par dikhta hai — taaki jo padho, wahi sach ho." />
+        <SectionHead kicker="Reviews" title="What hospital teams say" text="New reviews are saved as draft in the CMS and go live only after admin approval." />
         <div className="grid3">
           {reviews.map((r, i) => <Reveal key={r._id || i} delay={(i % 3) * 80}><Tilt className="card mini big">
             <div className="stars">{'★'.repeat(r.rating)}{'☆'.repeat(5 - r.rating)}</div>
@@ -328,14 +327,14 @@ export default function App() {
 
       {/* FAQ */}
       <section id="faq" className="section narrow">
-        <SectionHead kicker="FAQ" title="Sawaal seedhe, jawaab bhi seedhe" />
+        <SectionHead kicker="FAQ" title="Questions, answered plainly." />
         {faqs.map(([q, a]) => <Reveal key={q}><details className="faq"><summary>{q}</summary><p>{a}</p></details></Reveal>)}
       </section>
 
       {/* DEMO */}
       <section id="demo" className="section split demo">
         <div>
-          <SectionHead kicker="Book a Demo" title="Apne hospital ko MedoNext par chalte hue dekho" text="Bas apni facility ke baare me thoda batao. Hum aapke hi workflow par — reception se discharge tak — live demo denge aur keemat likhit me samjhayenge." />
+          <SectionHead kicker="Book a Demo" title="See your hospital running on MedoNext." text="Tell us a little about your facility. We will walk through your own workflow — reception to discharge — and answer pricing in writing." />
           <ol className="next-steps">
             <li><b>We call you</b> to understand beds, departments and your current system.</li>
             <li><b>30-minute walkthrough</b> with your workflow on screen, not a generic tour.</li>
@@ -351,7 +350,7 @@ export default function App() {
         <div className="footer-grid">
           <div className="footer-brand">
             <div className="logo"><span className="logo-mark">M+</span> MedoNext <small>HMS</small></div>
-            <p>Ek patient, ek record — aur poora hospital aapke control me.</p>
+            <p>One patient. One record. One hospital, in control.</p>
             <div className="socials">
               <a href="mailto:support@medonext.com" aria-label="Email">✉</a>
               <a href="tel:+917489956343" aria-label="Call">☎</a>
