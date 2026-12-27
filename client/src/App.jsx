@@ -306,11 +306,21 @@ export default function App() {
       {/* REVIEWS */}
       <section id="reviews" className="section">
         <SectionHead kicker="Reviews" title="What hospital teams say" text="New reviews are saved as draft in the CMS and go live only after admin approval." />
-        <div className="grid3">
-          {reviews.map((r, i) => <Reveal key={r._id || i} delay={(i % 3) * 80}><Tilt className="card mini big">
-            <div className="stars">{'★'.repeat(r.rating)}{'☆'.repeat(5 - r.rating)}</div>
-            <p>“{r.message}”</p><h3>{r.name}</h3><small>{r.role} · {r.facilityType}</small>
-          </Tilt></Reveal>)}
+        <div className="review-marquee">
+          {[reviews.filter((_, i) => i % 2 === 0), reviews.filter((_, i) => i % 2 === 1)].map((row, r) => (
+            <div className={`review-track ${r === 1 ? 'reverse' : ''}`} key={r}>
+              {[...row, ...row, ...row, ...row].map((rev, i) => (
+                <div className="review-card" key={i}>
+                  <div className="review-head">
+                    <span className="review-avatar">{(rev.name || 'M').trim()[0].toUpperCase()}</span>
+                    <div><h3>{rev.name}</h3><small>{rev.role}{rev.facilityType ? ` · ${rev.facilityType}` : ''}</small></div>
+                  </div>
+                  <div className="review-stars"><b>{Number(rev.rating).toFixed(1)}</b> {'★'.repeat(rev.rating)}{'☆'.repeat(5 - rev.rating)}</div>
+                  <p>“{rev.message}”</p>
+                </div>
+              ))}
+            </div>
+          ))}
         </div>
         <ReviewForm />
       </section>

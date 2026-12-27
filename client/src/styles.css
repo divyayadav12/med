@@ -295,3 +295,16 @@ th{color:#fff}
 /* No visible scrollbar lines — cards still scroll */
 .section .grid3,.section .grid4,.section .grid2,.impact-grid,.journey,.marquee{scrollbar-width:none;-ms-overflow-style:none}
 .section .grid3::-webkit-scrollbar,.section .grid4::-webkit-scrollbar,.section .grid2::-webkit-scrollbar,.impact-grid::-webkit-scrollbar,.journey::-webkit-scrollbar,.marquee::-webkit-scrollbar{display:none;width:0;height:0}
+
+/* Reviews auto-scroll marquee (Sheryians style) */
+.review-marquee{overflow:hidden;display:grid;gap:22px;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.review-track{display:flex;gap:22px;width:max-content;animation:reviewScroll 42s linear infinite}
+.review-track.reverse{animation-direction:reverse}
+.review-marquee:hover .review-track{animation-play-state:paused}
+@keyframes reviewScroll{to{transform:translateX(-50%)}}
+.review-card{flex:0 0 min(400px,86vw);background:linear-gradient(160deg,#101012,#070708);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:24px}
+.review-head{display:flex;align-items:center;gap:15px;padding-bottom:17px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:16px}
+.review-avatar{width:54px;height:54px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-size:23px;font-weight:800;flex:none}
+.review-head h3{margin:0;font-size:17px}.review-head small{color:#a8a8a8;font-weight:500}
+.review-stars{color:#fff;letter-spacing:3px;margin-bottom:12px}.review-stars b{letter-spacing:0;margin-right:6px}
+.review-card p{margin:0;font-size:15px}
