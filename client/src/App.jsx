@@ -195,7 +195,7 @@ export default function App() {
           <h2>How We Are Doing It Faster<br />And Better Than Others!</h2>
         </Reveal>
         <div className="impact-grid">
-          {by('gallery').slice(0, 3).map((g, i) => (
+          {by('gallery').map((g, i) => (
             <Reveal key={g._id || g.title} delay={i * 100} className={i === 1 ? 'impact-mid' : ''}>
               <Tilt className="impact-card">
                 <img src={g.image} alt={g.title} loading="lazy" onError={e => e.currentTarget.remove()} />
@@ -255,7 +255,6 @@ export default function App() {
         </Tilt></Reveal>
         <div>
           <SectionHead kicker="AI + Automation" title="Smarter hospitals. Powered by AI. Built for doctors." text="Automation removes repetitive work so clinical teams spend attention on patients, not paperwork." />
-          <div className="grid2">{features.map(([t, d], i) => <Reveal key={t} delay={(i % 2) * 80}><Tilt className="card mini"><h3>{t}</h3><p>{d}</p></Tilt></Reveal>)}</div>
         </div>
       </section>
 
