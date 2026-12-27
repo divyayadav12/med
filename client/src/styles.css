@@ -387,3 +387,12 @@ th{color:#0e7490}td select{background:#fff;color:#0f172a;border-color:#cbd5e1}
 .contact-grid p{font-size:16px;line-height:1.7}
 .policy h3{margin:28px 0 8px;font-size:20px}
 @media(max-width:980px){.nav nav{background:#fff;border-color:#e2e8f0}.dropdown{position:static;box-shadow:none;border:0;display:flex;padding:4px 0 4px 14px}.contact-grid{grid-template-columns:1fr}}
+
+/* All section headings centered */
+.head{text-align:center;margin-left:auto;margin-right:auto}
+.head p{margin-left:auto;margin-right:auto}
+.contact-page{text-align:center}
+.contact-sub{margin-left:auto;margin-right:auto}
+.contact-grid{text-align:left;margin-left:auto;margin-right:auto}
+.section>.pill{display:block;width:max-content;margin:0 auto}
+.policy h3{text-align:center}
