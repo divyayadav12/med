@@ -482,6 +482,59 @@ export default function App() {
         </div>
       </section>
 
+
+      {/* LEGACY / TRUST */}
+      <section className="section pg pg-home pg-about legacy">
+        <div className="legacy-grid">
+          <div>
+            <span className="kicker">23 Years in Healthcare</span>
+            <h2>Built by people who have worked with hospitals for over two decades.</h2>
+            <p>Gour Software &amp; Service, Indore has been building healthcare software for 23 years. MedoNext is not a startup experiment — it is the product of two decades of sitting with receptionists, doctors, nurses, pharmacists and hospital owners, watching where paper registers fail, and engineering those exact problems away.</p>
+            <p>That experience shows in the details: token queues that match how Indian OPDs actually run, billing that captures charges where care happens, and screens your existing staff can learn without stopping the hospital.</p>
+            <button className="btn" onClick={() => page('about')}>Know the company →</button>
+          </div>
+          <div className="legacy-stats">
+            <div><b>23+</b><span>Years in healthcare software</span></div>
+            <div><b>500+</b><span>Doctors, hospitals &amp; clinics trust MedoNext</span></div>
+            <div><b>9</b><span>Connected modules on one patient record</span></div>
+            <div><b>1</b><span>System for the whole hospital</span></div>
+          </div>
+        </div>
+      </section>
+
+      {/* FOR PERSONAL DOCTORS */}
+      <section className="section pg pg-home pg-solutions doctors">
+        <SectionHead kicker="For Personal Doctors" title="Your practice. Your patients. One simple system." text="MedoNext is not only for big hospitals. Individual doctors and personal clinics use it to run appointments, prescriptions and patient records without registers, files or a full-time receptionist." />
+        <div className="grid3 static-grid">
+          {[['Appointments & token queue','Patients book, tokens are issued, and your OPD queue stays visible — walk-ins and follow-ups in one list.'],
+            ['30-second prescriptions','Digital prescriptions with patient history, vitals and previous treatment on the same screen while you consult.'],
+            ['Complete patient history','Every visit, report and prescription saved against one record, ready at the next follow-up.'],
+            ['Clinic billing, simplified','Consultation fees, procedures and receipts handled in seconds, with daily collection reports.'],
+            ['Reports on your phone','Lab and radiology reports reach the patient record directly — review them from anywhere.'],
+            ['Grows with your practice','Start as a personal clinic; when you expand into a nursing home or hospital, the same system grows with you.']]
+            .map(([t, d]) => <Reveal key={t}><div className="card mini big"><h3>{t}</h3><p>{d}</p></div></Reveal>)}
+        </div>
+        <Reveal className="center"><button className="btn" onClick={() => page('contact')}>Book a demo for my clinic →</button></Reveal>
+      </section>
+
+      {/* MODULE DEEP DIVE - competitor-style presentation */}
+      <section className="section pg pg-home pg-features deepdive">
+        <SectionHead kicker="Inside the Modules" title="How each department actually works on MedoNext" text="Not a feature list — the daily workflow of each department, the problem it removes, and how it connects to the rest of the hospital." />
+        {[['OPD & EMR','The queue is the hospital\'s first impression.','Tokens, doctor-wise queues, consultation notes, e-prescriptions and test orders on one screen. The prescription reaches pharmacy and the test order reaches the lab before the patient stands up.',['Appointment & token management','Digital prescription & EMR','Follow-up reminders']],
+          ['IPD & Ward','Admission to discharge, without the register chase.','Bed status, nursing notes, doctor rounds and running charges stay connected through the admission, so discharge billing is ready when the patient is — not hours later.',['Live bed & ward status','Nursing notes & rounds','Discharge summary workflow']],
+          ['Laboratory','Barcode in. Report out. Straight into the record.','Samples are barcoded at collection, results are entered once, and reports return directly to the patient record for the treating doctor — no printed report hunting.',['Barcode sample tracking','Analyser-ready reporting','Abnormal result flagging']],
+          ['Pharmacy','Stock, expiry and billing that agree with each other.','Prescriptions arrive from OPD/IPD, dispensing updates stock and expiry automatically, and every dispense posts to the patient bill.',['Barcode billing','Expiry & low-stock alerts','Purchase & return management']],
+          ['Billing & Finance','Charges captured where care happens.','OPD/IPD billing, multi-payment, discounts and insurance workflows with audit-ready collection reports — so revenue does not leak between departments.',['OPD/IPD & package billing','Multi-payment & discounts','Collection & audit reports']]]
+          .map(([t, h, d, points], i) => (
+            <div className={`deep-row ${i % 2 ? 'flip' : ''}`} key={t}>
+              <div className="deep-copy"><span className="kicker">{t}</span><h3>{h}</h3><p>{d}</p>
+                <ul>{points.map(pt => <li key={pt}>✓ {pt}</li>)}</ul>
+                <button className="link-btn" onClick={() => page('contact')}>See {t} in a live demo →</button></div>
+              <div className="deep-visual"><span>{t}</span><b>{h}</b><small>MedoNext HMS · Connected workflow</small></div>
+            </div>
+          ))}
+      </section>
+
       {/* CAREERS PAGE */}
       <section className="section pg pg-careers">
         <SectionHead kicker="Careers" title="Build hospital software that hospitals actually use." text="Join Gour Software & Service, Indore. We hire people who like solving real hospital problems — OPD queues, billing, pharmacy, lab and everything in between." />
