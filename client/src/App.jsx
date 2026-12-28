@@ -191,7 +191,7 @@ export default function App() {
   const by = (type) => content.filter(c => c.type === type).sort((a, b) => (a.order || 0) - (b.order || 0));
   const pageOf = { about: 'about', modules: 'features', journey: 'features', products: 'product', team: 'team', reviews: 'case-studies', faq: 'faq', demo: 'contact' };
   const go = (id) => { location.hash = pageOf[id] || id; setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }), 80); };
-  const page = (name) => { location.hash = name; };
+  const page = (name) => { setMenu(false); location.hash = name; };
   useEffect(() => { document.body.dataset.route = route; }, [route]);
   useEffect(() => {
     const rows = [...document.querySelectorAll('.section .grid3,.section .grid4,.section .grid2,.auto-cards .static-grid')];
