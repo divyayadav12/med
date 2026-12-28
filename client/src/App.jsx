@@ -452,7 +452,7 @@ export default function App() {
           {[['For clinical teams','Doctors and nurses see history, orders, reports and prescriptions on one screen, so consultation time goes to the patient — not to searching files.'],
             ['For operations','Reception, wards, lab and pharmacy work from the same live queues and bed status, so handovers stop depending on phone calls and paper slips.'],
             ['For management','Occupancy, collections and department activity are visible as they happen, instead of being assembled from six registers at month-end.']]
-            .map(([t, d]) => <Reveal key={t}><div className="card mini big"><h3>{t}</h3><p>{d}</p></div></Reveal>)}
+            .map(([t, d]) => <Reveal key={t}><div className="card mini big"><h3>{t}</h3><p>{d}</p><button className="card-btn" onClick={() => page('contact')}>Book a Demo →</button></div></Reveal>)}
         </div>
       </section>
 
@@ -466,7 +466,7 @@ export default function App() {
             ['Custom reports','Management reports are shaped around the questions your leadership asks — occupancy, collections, department performance.'],
             ['Business configurations','Tariffs, packages, pharmacy stock, lab test catalogues and billing rules are configured for your facility, not copied from a template.'],
             ['Scalable module architecture','Start with the modules you need today and switch on more departments as the hospital grows, on the same patient record.']]
-            .map(([t, d]) => <Reveal key={t}><div className="card mini big"><h3>{t}</h3><p>{d}</p></div></Reveal>)}
+            .map(([t, d]) => <Reveal key={t}><div className="card mini big"><h3>{t}</h3><p>{d}</p><button className="card-btn" onClick={() => page('contact')}>Book a Demo →</button></div></Reveal>)}
         </div>
       </section>
 
@@ -499,7 +499,7 @@ export default function App() {
             ['Integration-ready','The platform is built on open web technology with APIs, making it practical to connect with the tools and services your hospital already uses.'],
             ['Scalable infrastructure','From a single clinic to a multi-department hospital, the same architecture scales with beds, departments and patient volume.'],
             ['Deployment flexibility','Deployment and support arrangements are discussed openly during your demo and confirmed in writing before you commit.']]
-            .map(([t, d]) => <Reveal key={t}><div className="card mini big"><h3>{t}</h3><p>{d}</p></div></Reveal>)}
+            .map(([t, d]) => <Reveal key={t}><div className="card mini big"><h3>{t}</h3><p>{d}</p><button className="card-btn" onClick={() => page('contact')}>Book a Demo →</button></div></Reveal>)}
         </div>
       </section>
 
@@ -513,7 +513,7 @@ export default function App() {
             ['Simplified management','Queues, beds, stock and collections visible without chasing registers.'],
             ['Operational visibility','Management sees performance as it happens, not at month-end.'],
             ['Implementation & support','Setup, staff training and go-live handholding by the team that built it.']]
-            .map(([t, d]) => <Reveal key={t}><div className="card mini big"><h3>{t}</h3><p>{d}</p></div></Reveal>)}
+            .map(([t, d]) => <Reveal key={t}><div className="card mini big"><h3>{t}</h3><p>{d}</p><button className="card-btn" onClick={() => page('contact')}>Book a Demo →</button></div></Reveal>)}
         </div>
       </section>
 
@@ -562,7 +562,7 @@ export default function App() {
             ['Clinic billing, simplified','Consultation fees, procedures and receipts handled in seconds, with daily collection reports.'],
             ['Reports on your phone','Lab and radiology reports reach the patient record directly — review them from anywhere.'],
             ['Grows with your practice','Start as a personal clinic; when you expand into a nursing home or hospital, the same system grows with you.']]
-            .map(([t, d]) => <Reveal key={t}><div className="card mini big"><h3>{t}</h3><p>{d}</p></div></Reveal>)}
+            .map(([t, d]) => <Reveal key={t}><div className="card mini big"><h3>{t}</h3><p>{d}</p><button className="card-btn" onClick={() => page('contact')}>Book a Demo →</button></div></Reveal>)}
         </div>
         <Reveal className="center"><button className="btn" onClick={() => page('contact')}>Book a demo for my clinic →</button></Reveal>
       </section>
