@@ -567,7 +567,6 @@ export default function App() {
           <div className="card mini big policy-card"><h3>9. Limitation of liability</h3><p>MedoNext is not liable for indirect, incidental or consequential damages arising from use of the software.</p></div>
           <div className="card mini big policy-card"><h3>10. Governing law</h3><p>These terms are governed by Indian law, and disputes fall under the jurisdiction of Indore, Madhya Pradesh.</p></div>
           <div className="card mini big policy-card"><h3>Disclaimer</h3><p>MedoNext is a software tool that supports hospital operations; it is not a medical diagnostic system. While we strive for accuracy, reports and analytics should always be verified before clinical use. Your facility remains responsible for data-entry accuracy and for compliance with applicable healthcare standards such as NABL and ICMR where relevant.</p></div>
-          <div className="card mini big policy-card"><h3>Demo requests</h3><p>Submitting a demo request allows our team to contact you. Pricing is quoted in writing after understanding your facility; no figure on this website is a binding offer.</p></div>
           <div className="card mini big policy-card"><h3>Contact</h3><p>Questions about these terms: <a href="mailto:support@medonext.com">support@medonext.com</a> · +91 74899 56343.</p></div>
         </div>
       </section>
@@ -687,6 +686,7 @@ export default function App() {
           <div className="card mini big policy-card"><h3>Your data rights</h3><p>You may ask us to access, correct, update or delete your personal information, restrict how it is processed, or object to its use. Write to us and we will respond within one month.</p></div>
           <div className="card mini big policy-card"><h3>Children's privacy</h3><p>Our services are meant for healthcare facilities and professionals. We do not knowingly collect personal information from children under 13; if you believe a child has shared data with us, contact us and we will remove it.</p></div>
           <div className="card mini big policy-card"><h3>Data security</h3><p>Encrypted connections, role-based access, activity monitoring and automated backups protect your information.</p></div>
+          <div className="card mini big policy-card"><h3>Updates to this policy</h3><p>We may update this Privacy Policy as our services and legal requirements change. The latest version will always be available on this page, and continued use of MedoNext means you accept the updated policy.</p></div>
           <div className="card mini big policy-card"><h3>Contact</h3><p>Questions about privacy: <a href="mailto:support@medonext.com">support@medonext.com</a> · +91 74899 56343 · Gour Software &amp; Services Pvt. Ltd., Indore.</p></div>
         </div>
       </section>
