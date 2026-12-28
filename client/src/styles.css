@@ -787,3 +787,6 @@ body[data-route="cancellation-refund"] .pg:not(.policy-page),body[data-route="co
 .careers-form-frame{background:#f4f8fb;padding:22px}
 .careers-form-frame iframe{width:100%;max-width:none;height:980px;border:0;border-radius:18px;background:#fff;box-shadow:0 14px 40px rgba(6,42,63,.12)}
 @media(max-width:1000px){.careers-form{grid-template-columns:1fr}.careers-form-side{padding:40px 28px}.careers-form-frame{padding:14px}.careers-form-frame iframe{height:900px}}
+.footer-grid{grid-template-columns:1.3fr 1fr 1fr 1.2fr 1.2fr}
+@media(max-width:1100px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.footer-grid{grid-template-columns:1fr}}

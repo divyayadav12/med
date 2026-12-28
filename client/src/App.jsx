@@ -776,13 +776,6 @@ export default function App() {
             <button onClick={() => go('modules')}>Modules</button>
             <button onClick={() => go('journey')}>Patient Journey</button>
             <button onClick={() => go('faq')}>FAQ</button>
-            <button onClick={() => page('privacy')}>Privacy Policy</button>
-            <button onClick={() => page('terms')}>Terms &amp; Conditions</button>
-            <button onClick={() => page('cancellation-refund')}>Cancellation &amp; Refund</button>
-            <button onClick={() => page('cookie-policy')}>Cookie Policy</button>
-            <button onClick={() => page('data-processing')}>Data Processing Agreement</button>
-            <button onClick={() => page('acceptable-use')}>Acceptable Use Policy</button>
-            <a href="#admin">Admin Login</a>
           </div>
           <div>
             <h4>COMPANY</h4>
@@ -791,6 +784,16 @@ export default function App() {
             <button onClick={() => go('reviews')}>Reviews</button>
             <button onClick={() => go('demo')}>Book a Live Demo</button>
             <button onClick={() => go('demo')}>Get a Written Quote</button>
+          </div>
+          <div>
+            <h4>LEGAL</h4>
+            <button onClick={() => page('privacy')}>Privacy Policy</button>
+            <button onClick={() => page('terms')}>Terms &amp; Conditions</button>
+            <button onClick={() => page('cancellation-refund')}>Cancellation &amp; Refund</button>
+            <button onClick={() => page('cookie-policy')}>Cookie Policy</button>
+            <button onClick={() => page('data-processing')}>Data Processing Agreement</button>
+            <button onClick={() => page('acceptable-use')}>Acceptable Use Policy</button>
+            <a href="#admin">Admin Login</a>
           </div>
           <div>
             <h4>CONTACT</h4>
