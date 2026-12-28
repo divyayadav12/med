@@ -608,3 +608,6 @@ body[data-route^="sol-"] .pg,body[data-route^="mod-"] .pg{display:none!important
 .legacy-grid{position:relative;z-index:2}
 .video-toggle{position:absolute;top:22px;right:22px;z-index:3;background:rgba(0,0,0,.55);color:#fff;border:1px solid rgba(255,255,255,.7);border-radius:8px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer}
 .video-toggle:hover{background:rgba(0,0,0,.75)}
+.legacy-video{opacity:.85}
+.legacy::after{background:linear-gradient(100deg,rgba(4,32,51,.62) 25%,rgba(4,47,66,.28) 70%,rgba(4,47,66,.12))}
+.legacy{background:#0b3b54}
