@@ -739,3 +739,5 @@ body{overflow-x:hidden}
 .dr-grid p{color:#dbeafe;line-height:1.7;margin:0}
 @media(max-width:1000px){.dr-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.dr-grid{grid-template-columns:1fr}.digital-records{padding:64px 22px}}
+.brand-logo{height:44px;width:auto;display:block}
+.footer-logo{background:#fff;border-radius:10px;padding:6px 10px;height:52px}

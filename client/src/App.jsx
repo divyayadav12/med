@@ -3,6 +3,7 @@ import fallback from './fallback.json';
 
 const API = import.meta.env.VITE_API_URL || '/api';
 import DASH from './dashboardImage.js';
+import LOGO from './logoImage.js';
 const MOBILE = 'https://advance.softy.care/assets/real/Medonext-HMS-mobile-login-1-e1760610516991.png';
 
 async function api(path, options = {}) {
@@ -187,7 +188,7 @@ export default function App() {
     <div className="site">
       <div className="bg-orbs"><i /><i /><i /></div>
       <header className={`nav ${navHidden && !menu ? 'nav-hidden' : ''}`}>
-        <a className="logo" href="#home"><span className="logo-mark">M+</span><span className="logo-text">MedoNext<small>Hospital Management System</small></span></a>
+        <a className="logo" href="#home"><img className="brand-logo" src={LOGO} alt="MedoNext" /></a>
         <button className="burger" onClick={() => setMenu(!menu)} aria-label="Menu">☰</button>
         <nav className={menu ? 'open' : ''}>
           <button className={route === 'home' ? 'active' : ''} onClick={() => page('home')}>Home</button>
@@ -621,7 +622,7 @@ export default function App() {
         <section className="section detail-page">
           <SectionHead kicker={DETAIL_PAGES[route].kicker} title={DETAIL_PAGES[route].title} text={DETAIL_PAGES[route].text} />
           <div className="bento">
-            {DETAIL_PAGES[route].points.map((pt, i) => (
+            {DETAIL_PAGES[route].points.concat([['Support from the team that built it','Training, go-live help and ongoing support from Gour Software & Service — 23 years in healthcare.']]).map((pt, i) => (
               <div className={`bento-cell ${i === 0 ? 'wide' : ''}`} key={pt[0]}><span>{DETAIL_PAGES[route].kicker}</span><h3>{pt[0]}</h3><p>{pt[1]}</p></div>
             ))}
             <div className="bento-cell accent"><span>Next step</span><h3>See it configured for your facility</h3><p>Book a personalized demo and our team will walk through this setup with your own workflows, roles and reports.</p><button className="btn small" onClick={() => page('contact')}>Book a Demo</button></div>
@@ -658,7 +659,7 @@ export default function App() {
         <div className="footer-name" aria-hidden="true">MedoNext</div>
         <div className="footer-grid">
           <div className="footer-brand">
-            <div className="logo"><span className="logo-mark">M+</span> MedoNext <small>HMS</small></div>
+            <div className="logo"><img className="brand-logo footer-logo" src={LOGO} alt="MedoNext" /></div>
             <p>One patient. One record. One hospital, in control.</p>
             <div className="socials">
               <a href="mailto:support@medonext.com" aria-label="Email">✉</a>
@@ -799,7 +800,7 @@ function Admin() {
   if (!token) return (
     <div className="site admin-login">
       <div className="bg-orbs"><i /><i /><i /></div>
-      <a className="logo" href="#home"><span className="logo-mark">M+</span> MedoNext HMS</a>
+      <a className="logo" href="#home"><img className="brand-logo" src={LOGO} alt="MedoNext" /></a>
       <Tilt className="card form login-card">
         <h2>Admin Login</h2><p>Manage demo leads, reviews and every 3D content card.</p>
         <form onSubmit={login}>
@@ -816,7 +817,7 @@ function Admin() {
   return (
     <div className="site admin">
       <header className="nav static">
-        <a className="logo" href="#home"><span className="logo-mark">M+</span> MedoNext CMS</a>
+        <a className="logo" href="#home"><img className="brand-logo" src={LOGO} alt="MedoNext" /> <span>Admin CMS</span></a>
         <nav className="open"><a href="#home">View website</a><button className="btn small ghost" onClick={logout}>Logout</button></nav>
       </header>
       <div className="ops-layout">
