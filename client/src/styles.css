@@ -686,3 +686,7 @@ body{overflow-x:hidden}
 .footer{padding:64px 56px 34px}
 .footer-grid{gap:48px}
 @media(max-width:820px){.footer{padding:48px 22px 28px}.review-card{min-width:300px}}
+.impact-card::after{content:'';position:absolute;inset:0;background:linear-gradient(160deg,rgba(11,79,113,.42),rgba(11,79,113,.08) 55%,rgba(6,42,63,.55));pointer-events:none;z-index:1}
+.impact-caption{z-index:2;background:linear-gradient(transparent,rgba(6,42,63,.92))}
+.impact-arrow{z-index:3;background:var(--brand)}
+.impact-card:hover::after{background:linear-gradient(160deg,rgba(11,79,113,.22),rgba(11,79,113,.04) 55%,rgba(6,42,63,.45))}
