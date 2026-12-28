@@ -1,7 +1,7 @@
 const express = require('express');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
-const { Admin, Lead, Review, ContentItem } = require('../models');
+const { Admin, Lead, Review, ContentItem, Unit, Admission } = require('../models');
 const { dbReady, dbError } = require('../config/db');
 const { requireAdmin } = require('../middleware/auth');
 const seed = require('../data/seedData');
@@ -13,7 +13,21 @@ const router = express.Router();
 let memory = {
   content: seed.content.map((c, i) => ({ _id: `seed-${i + 1}`, active: true, ...c })),
   reviews: seed.reviews.map((r, i) => ({ _id: `review-${i + 1}`, createdAt: new Date(), ...r })),
-  leads: []
+  leads: [],
+  units: [
+    { _id: 'unit-1', code: '4N', name: 'Cardiology', doctor: 'Dr. Elena Rostova', totalBeds: 24, occupiedBeds: 18, note: '6 telemetry beds open for afternoon admissions.', order: 1 },
+    { _id: 'unit-2', code: 'ICU-A', name: 'Surgical', doctor: 'Dr. Marcus Vance', totalBeds: 16, occupiedBeds: 15, note: '1 isolation bed open; 2 step-downs pending.', order: 2 },
+    { _id: 'unit-3', code: '3S', name: 'Telemetry', doctor: 'Dr. Priya Nair', totalBeds: 32, occupiedBeds: 28, note: '4 beds held for incoming ICU-A transfers.', order: 3 },
+    { _id: 'unit-4', code: 'Outpatient', name: 'Clinic B', doctor: 'Dr. Samuel Cho', totalBeds: 14, occupiedBeds: 9, note: '5 exam rooms open; 16 afternoon visits booked.', order: 4 }
+  ],
+  admissions: [
+    { _id: 'adm-1', patient: 'Miriam Alvarez', mrn: 'MRN-60819', unitCode: '4N', room: 'Cardiology · Bed 412', clinician: 'Dr. Elena Rostova', time: '08:30 AM', status: 'Checked in' },
+    { _id: 'adm-2', patient: 'Arthur Pendleton', mrn: 'MRN-39284', unitCode: 'ICU-A', room: 'Surgical · Bay 04', clinician: 'Dr. Marcus Vance', time: '08:45 AM', status: 'Critical' },
+    { _id: 'adm-3', patient: 'Hannah Kowalski', mrn: 'MRN-51902', unitCode: 'Outpatient', room: 'Clinic B · Rm 204', clinician: 'Dr. Samuel Cho', time: '09:15 AM', status: 'Awaiting triage' },
+    { _id: 'adm-4', patient: 'Devon Takahashi', mrn: 'MRN-44710', unitCode: '3S', room: 'Telemetry · Bed 308', clinician: 'Dr. Priya Nair', time: '09:30 AM', status: 'Scheduled' },
+    { _id: 'adm-5', patient: 'Fatima Al Mansoor', mrn: 'MRN-52388', unitCode: 'Outpatient', room: 'Clinic B · Rm 209', clinician: 'Dr. Samuel Cho', time: '10:00 AM', status: 'Checked in' },
+    { _id: 'adm-6', patient: 'Robert Lindqvist', mrn: 'MRN-38112', unitCode: '4N', room: 'Cardiology · Bed 415', clinician: 'Dr. Elena Rostova', time: '10:15 AM', status: 'Scheduled' }
+  ]
 };
 let memoryId = 1000;
 const nextId = () => `mem-${++memoryId}`;
@@ -177,6 +191,60 @@ router.delete('/admin/content/:id', requireAdmin, async (req, res, next) => {
     if (dbReady()) await ContentItem.findByIdAndDelete(req.params.id);
     else memory.content = memory.content.filter(c => c._id !== req.params.id);
     res.json({ message: 'Content deleted' });
+  } catch (e) { next(e); }
+});
+
+/* ---------- Operations (units, wards, admissions) ---------- */
+async function ensureUnits() {
+  if (!dbReady()) return memory.units;
+  if ((await Unit.countDocuments()) === 0) await Unit.insertMany(memory.units.map(({ _id, ...u }) => u));
+  if ((await Admission.countDocuments()) === 0) await Admission.insertMany(memory.admissions.map(({ _id, ...a }) => a));
+  return Unit.find().sort({ order: 1 });
+}
+router.get('/admin/operations', requireAdmin, async (req, res, next) => {
+  try {
+    const units = await ensureUnits();
+    const admissions = dbReady() ? await Admission.find().sort({ createdAt: 1 }) : memory.admissions;
+    const totalBeds = units.reduce((n, u) => n + (u.totalBeds || 0), 0);
+    const occupiedBeds = units.reduce((n, u) => n + (u.occupiedBeds || 0), 0);
+    res.json({ units, admissions, totalBeds, occupiedBeds, occupancy: totalBeds ? Math.round(occupiedBeds / totalBeds * 1000) / 10 : 0, database: dbReady() ? 'mongodb-mongoose' : 'demo-memory' });
+  } catch (e) { next(e); }
+});
+router.post('/admin/admissions', requireAdmin, async (req, res, next) => {
+  try {
+    const { patient, unitCode, room, clinician, time, status } = req.body || {};
+    if (!patient || !String(patient).trim()) return res.status(400).json({ message: 'Patient name is required.' });
+    const data = { patient: String(patient).trim(), mrn: 'MRN-' + Math.floor(10000 + Math.random() * 90000), unitCode: unitCode || '', room: room || '', clinician: clinician || '', time: time || '', status: status || 'Checked in' };
+    if (dbReady()) { await ensureUnits(); return res.status(201).json(await Admission.create(data)); }
+    const adm = { _id: nextId(), ...data }; memory.admissions.push(adm); return res.status(201).json(adm);
+  } catch (e) { next(e); }
+});
+router.patch('/admin/admissions/:id', requireAdmin, async (req, res, next) => {
+  try {
+    const patch = {};
+    ['unitCode', 'room', 'clinician', 'time', 'status'].forEach(k => { if (req.body?.[k] !== undefined) patch[k] = req.body[k]; });
+    if (dbReady()) {
+      const adm = await Admission.findByIdAndUpdate(req.params.id, patch, { new: true });
+      if (!adm) return res.status(404).json({ message: 'Admission not found.' });
+      return res.json(adm);
+    }
+    const adm = memory.admissions.find(a => a._id === req.params.id);
+    if (!adm) return res.status(404).json({ message: 'Admission not found.' });
+    Object.assign(adm, patch); return res.json(adm);
+  } catch (e) { next(e); }
+});
+router.patch('/admin/units/:id', requireAdmin, async (req, res, next) => {
+  try {
+    const patch = {};
+    ['doctor', 'totalBeds', 'occupiedBeds', 'note'].forEach(k => { if (req.body?.[k] !== undefined) patch[k] = req.body[k]; });
+    if (dbReady()) {
+      const unit = await Unit.findByIdAndUpdate(req.params.id, patch, { new: true });
+      if (!unit) return res.status(404).json({ message: 'Unit not found.' });
+      return res.json(unit);
+    }
+    const unit = memory.units.find(u => u._id === req.params.id);
+    if (!unit) return res.status(404).json({ message: 'Unit not found.' });
+    Object.assign(unit, patch); return res.json(unit);
   } catch (e) { next(e); }
 });
 

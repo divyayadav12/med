@@ -40,7 +40,29 @@ const contentSchema = new mongoose.Schema({
   active: { type: Boolean, default: true }
 }, { timestamps: true });
 
+const unitSchema = new mongoose.Schema({
+  code: { type: String, required: true, trim: true },
+  name: { type: String, required: true, trim: true },
+  doctor: { type: String, default: '' },
+  totalBeds: { type: Number, default: 0 },
+  occupiedBeds: { type: Number, default: 0 },
+  note: { type: String, default: '' },
+  order: { type: Number, default: 0 }
+}, { timestamps: true });
+
+const admissionSchema = new mongoose.Schema({
+  patient: { type: String, required: true, trim: true },
+  mrn: { type: String, default: '' },
+  unitCode: { type: String, default: '' },
+  room: { type: String, default: '' },
+  clinician: { type: String, default: '' },
+  time: { type: String, default: '' },
+  status: { type: String, enum: ['Checked in', 'Critical', 'Awaiting triage', 'Scheduled', 'Discharged'], default: 'Scheduled' }
+}, { timestamps: true });
+
 module.exports = {
+  Unit: mongoose.models.Unit || mongoose.model('Unit', unitSchema),
+  Admission: mongoose.models.Admission || mongoose.model('Admission', admissionSchema),
   Admin: mongoose.models.Admin || mongoose.model('Admin', adminSchema),
   Lead: mongoose.models.Lead || mongoose.model('Lead', leadSchema),
   Review: mongoose.models.Review || mongoose.model('Review', reviewSchema),

@@ -704,11 +704,15 @@ function Admin() {
   const [stats, setStats] = useState(null);
   const [leads, setLeads] = useState([]); const [reviews, setReviews] = useState([]); const [content, setContent] = useState([]);
   const [draft, setDraft] = useState({ type: 'module', title: '', subtitle: '', description: '', image: '', order: 99 });
+  const [ops, setOps] = useState(null);
+  const [checkin, setCheckin] = useState({ patient: '', unitCode: '4N', room: '', clinician: '', time: '', status: 'Checked in' });
+  const [showCheckin, setShowCheckin] = useState(false);
+  const [unitFilter, setUnitFilter] = useState('All units');
 
   const load = async () => {
     try {
-      const [s, l, r, c] = await Promise.all([api('/admin/stats'), api('/admin/leads'), api('/admin/reviews'), api('/admin/content')]);
-      setStats(s); setLeads(l); setReviews(r); setContent(c);
+      const [s, l, r, c, o] = await Promise.all([api('/admin/stats'), api('/admin/leads'), api('/admin/reviews'), api('/admin/content'), api('/admin/operations')]);
+      setStats(s); setLeads(l); setReviews(r); setContent(c); setOps(o);
     } catch (e) { setMsg(e.message); }
   };
   useEffect(() => { if (token) load(); }, [token]);
@@ -755,7 +759,7 @@ function Admin() {
         <div className="ops-main">
       <div className="ops-head"><div><h1>{tab === 'overview' ? 'Operations & bed overview' : 'Admin Dashboard'}</h1>
       <p className="note">{new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })} &nbsp;|&nbsp; Day Shift (07:00 – 19:00) &nbsp;|&nbsp; Database: {stats?.database || '…'}</p></div>
-      <div className="ops-actions"><button className="btn small ghost" onClick={() => setTab('content')}>⇄ Transfer ward</button><button className="btn small" onClick={() => setTab('leads')}>＋ New check-in</button></div></div>
+      <div className="ops-actions"><button className="btn small ghost" onClick={() => { setTab('overview'); document.getElementById('ops-table')?.scrollIntoView({ behavior: 'smooth' }); }}>⇄ Transfer ward</button><button className="btn small" onClick={() => { setTab('overview'); setShowCheckin(!showCheckin); }}>＋ New check-in</button></div></div>
       {msg && <p className="form-msg error">{msg}</p>}
       {stats && <div className="stats">
         {[['Total leads', stats.leads], ['New leads', stats.newLeads], ['Reviews', stats.reviews], ['Pending reviews', stats.pendingReviews], ['Content cards', stats.content]]
@@ -764,26 +768,35 @@ function Admin() {
       <p className="note">Database: {stats?.database || '…'} {stats?.database === 'demo-memory' && '— set MONGO_URI in server/.env + run npm run seed for permanent Mongoose storage.'}</p>
       {tab === 'overview' && <>
         <div className="ops-cards">
-          <div className="ops-card"><span>Total demo leads</span><b>{stats?.leads ?? '—'} <small>{stats?.newLeads ?? 0} new</small></b><small>Website se aayi demo requests</small></div>
-          <div className="ops-card"><span>Today's check-ins</span><b>{stats?.newLeads ?? '—'} <small>/ {stats?.leads ?? 0} total</small></b><small>New leads awaiting contact</small></div>
+          <div className="ops-card"><span>Total bed occupancy</span><b>{ops ? ops.occupancy + '%' : '—'} <small>{ops?.occupiedBeds ?? 0} / {ops?.totalBeds ?? 0}</small></b><small>{ops ? (ops.totalBeds - ops.occupiedBeds) : 0} beds open across {ops?.units.length ?? 0} units</small></div>
+          <div className="ops-card"><span>Today's check-ins</span><b>{ops?.admissions.length ?? '—'} <small>/ {stats?.leads ?? 0} leads</small></b><small>{ops?.admissions.filter(a=>a.status==='Awaiting triage').length ?? 0} awaiting triage intake</small></div>
           <div className="ops-card"><span>On-duty clinicians</span><b>{content.filter(c=>c.type==='team').length} <small>team</small></b><small>Board, developer, sales & support</small></div>
           <div className="ops-card note-card"><span>Shift handoff note <em>06:45 AM</em></span><p>New demo leads ko pehle call karo, pending reviews approve karo, phir content cards check karo.</p><small>◉ Logged by MedoNext CMS</small></div>
         </div>
         <div className="ops-row-head"><h2 className="ops-h2">Active units & wards</h2><small>Select a unit to filter today's queue</small></div>
         <div className="ops-units">
-          {[['4N','Cardiology','Dr. Elena Rostova','18 / 24','75%','6 telemetry beds open for afternoon admissions.'],
-            ['ICU-A','Surgical','Dr. Marcus Vance','15 / 16','94%','1 isolation bed open; 2 step-downs pending.'],
-            ['3S','Telemetry','Dr. Priya Nair','28 / 32','88%','4 beds held for incoming ICU-A transfers.'],
-            ['Outpatient','Clinic B','Dr. Samuel Cho','9 / 14','64%','5 exam rooms open; 16 afternoon visits booked.']].map(([code,t,doc,frac,w,note]) => (
-            <div className="ops-unit" key={code}><div className="ops-unit-top"><b>{code}</b><span className="ops-frac">{frac}</span></div><strong>{t}</strong><small>{doc}</small><div className="ops-bar"><i style={{width:w}} /></div><small>{note}</small></div>
+          {(ops?.units || []).map(u => (
+            <div className="ops-unit" key={u._id} onClick={() => setUnitFilter(u.code)}><div className="ops-unit-top"><b>{u.code}</b><span className="ops-frac">{u.occupiedBeds} / {u.totalBeds}</span></div><strong>{u.name}</strong><small>{u.doctor}</small><div className="ops-bar"><i style={{width: (u.totalBeds ? Math.round(u.occupiedBeds/u.totalBeds*100) : 0) + '%'}} /></div><small>{u.note}</small></div>
           ))}
         </div>
-        <p className="note">Unit figures are a sample operational view for design preview.</p>
-        <h2 className="ops-h2">Today's check-ins & admissions <small>({leads.length} showing)</small></h2>
-        <div className="ops-filters">{['All units','4N Cardiology','ICU-A Surgical','3S Telemetry','Outpatient Clinic B'].map((f,i) => <button key={f} className={i===0?'active':''}>{f}</button>)}</div>
-        <div className="table-wrap"><table><thead><tr><th>Name</th><th>Hospital</th><th>City</th><th>Interest</th><th>Status</th></tr></thead>
-        <tbody>{leads.slice(0,6).map(l => <tr key={l._id}><td>{l.name}</td><td>{l.hospital}</td><td>{l.city}</td><td>{l.interest}</td><td><span className="ops-status">{l.status}</span></td></tr>)}
-        {!leads.length && <tr><td colSpan="5">No demo leads yet. Website ke Book a Demo form se lead aate hi yahan dikhegi.</td></tr>}</tbody></table></div>
+        <h2 className="ops-h2" id="ops-table">Today's check-ins & admissions <small>({(ops?.admissions || []).filter(a => unitFilter === 'All units' || a.unitCode === unitFilter).length} showing)</small></h2>
+        <div className="ops-filters">{['All units', ...(ops?.units || []).map(u => u.code)].map(f => <button key={f} className={unitFilter===f?'active':''} onClick={() => setUnitFilter(f)}>{f === 'All units' ? f : f + ' ' + (ops.units.find(u=>u.code===f)?.name || '')}</button>)}</div>
+        {showCheckin && <form className="form card checkin-form" onSubmit={e => { e.preventDefault(); act(async () => { await api('/admin/admissions', { method: 'POST', body: JSON.stringify(checkin) }); setCheckin({ patient: '', unitCode: '4N', room: '', clinician: '', time: '', status: 'Checked in' }); setShowCheckin(false); }); }}>
+          <h3>New check-in</h3>
+          <div className="row"><label>Patient name *<input required value={checkin.patient} onChange={e => setCheckin({ ...checkin, patient: e.target.value })} /></label>
+          <label>Unit<select value={checkin.unitCode} onChange={e => setCheckin({ ...checkin, unitCode: e.target.value })}>{(ops?.units || []).map(u => <option key={u._id} value={u.code}>{u.code} {u.name}</option>)}</select></label></div>
+          <div className="row"><label>Room / bed<input value={checkin.room} onChange={e => setCheckin({ ...checkin, room: e.target.value })} placeholder="Bed 412" /></label>
+          <label>Clinician<input value={checkin.clinician} onChange={e => setCheckin({ ...checkin, clinician: e.target.value })} /></label></div>
+          <div className="row"><label>Time<input value={checkin.time} onChange={e => setCheckin({ ...checkin, time: e.target.value })} placeholder="09:30 AM" /></label>
+          <label>Status<select value={checkin.status} onChange={e => setCheckin({ ...checkin, status: e.target.value })}>{['Checked in','Critical','Awaiting triage','Scheduled'].map(x => <option key={x}>{x}</option>)}</select></label></div>
+          <button className="btn">Save check-in</button>
+        </form>}
+        <div className="table-wrap"><table><thead><tr><th>Patient</th><th>MRN</th><th>Unit & room</th><th>Clinician</th><th>Time</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody>{(ops?.admissions || []).filter(a => unitFilter === 'All units' || a.unitCode === unitFilter).map(a => <tr key={a._id}><td><b>{a.patient}</b></td><td>{a.mrn}</td><td>{a.unitCode} {a.room}</td><td>{a.clinician}</td><td>{a.time}</td>
+          <td><span className={`ops-status st-${a.status.replace(/\s/g,'-').toLowerCase()}`}>● {a.status}</span></td>
+          <td><select value={a.unitCode} title="Transfer ward" onChange={e => act(() => api(`/admin/admissions/${a._id}`, { method: 'PATCH', body: JSON.stringify({ unitCode: e.target.value }) }))}>
+            {(ops?.units || []).map(u => <option key={u._id} value={u.code}>⇄ {u.code}</option>)}</select></td></tr>)}
+          {!(ops?.admissions || []).length && <tr><td colSpan="7">No check-ins yet. New check-in button se pehla patient add karo.</td></tr>}</tbody></table></div>
       </>}
 
       {tab === 'leads' && <div className="table-wrap"><table><thead><tr><th>Name</th><th>Hospital</th><th>Phone</th><th>City</th><th>Interest</th><th>Status</th><th></th></tr></thead>
