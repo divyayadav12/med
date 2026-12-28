@@ -722,3 +722,9 @@ body{overflow-x:hidden}
 .stack-card{display:grid;grid-template-columns:1fr 1.1fr;gap:36px;align-items:center}
 .stack-left{max-width:560px}
 @media(max-width:900px){.stack-card{grid-template-columns:1fr;gap:24px}}
+.team-grid{max-width:none;gap:26px}
+.team-grid .card{background:linear-gradient(180deg,#f2fafd,#fff 55%);border:2px solid #9fc9da!important;border-top:5px solid #0e7490!important;border-radius:24px;padding:38px 24px 32px;text-align:center;transition:.3s}
+.team-grid .card:hover{transform:translateY(-8px);box-shadow:0 26px 50px rgba(11,79,113,.18)}
+.team-grid .card img{width:170px;height:170px;border-radius:50%;object-fit:cover;object-position:top;border:5px solid #fff;box-shadow:0 0 0 3px #0e7490,0 18px 36px rgba(11,79,113,.25)}
+.team-grid .card h3{font-size:21px;margin:22px 0 8px;color:#062a3f}
+.team-grid .card small{display:inline-block;background:#e0f2f7;color:#0b4f71;font-weight:800;padding:6px 16px;border-radius:999px;font-size:13px}
