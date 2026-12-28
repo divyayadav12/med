@@ -380,7 +380,7 @@ export default function App() {
 
       {/* TEAM */}
       <section id="team" className="section pg pg-team pg-about">
-        <SectionHead kicker="Team" title="People behind the product" text="Board members and the developer, sales & marketing team behind MedoNext. Managed from the admin CMS." />
+        <SectionHead kicker="Team" title={<>People behind <span className="grad-text">the product</span></>} text="Board members and the developer, sales & marketing team behind MedoNext. Managed from the admin CMS." />
         <div className="team-grid">
           {by('team').map((t, i) => (
             <Reveal key={t._id || t.title} delay={(i % 4) * 70}><Tilt className="card team-card">
