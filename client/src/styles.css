@@ -753,3 +753,6 @@ body{overflow-x:hidden}
 @media(max-width:560px){.about-stats{grid-template-columns:1fr}}
 .policy h3{color:#0b4f71;margin:34px 0 10px;font-size:22px}
 .policy p{line-height:1.75;color:#334155}
+.card.mini.big{display:flex;flex-direction:column}
+.card.mini.big p{margin-bottom:18px}
+.card.mini.big .btn,.card.mini.big .card-btn{margin-top:auto;align-self:flex-start}
