@@ -161,7 +161,7 @@ export default function App() {
           <button className={route === 'home' ? 'active' : ''} onClick={() => page('home')}>Home</button>
           <button className={route === 'about' ? 'active' : ''} onClick={() => page('about')}>About Us</button>
           <div className="more-menu">
-            <button className={route === 'solutions' ? 'active' : ''} onClick={() => page('solutions')}>Solutions <span>⌄</span></button>
+            <button className={route === 'solutions' ? 'active' : ''} onClick={() => page('solutions')}>Solutions</button>
             <div className="dropdown mega">
               <button onClick={() => page('solutions')}>Multi-specialty Hospitals</button>
               <button onClick={() => page('solutions')}>Small &amp; Medium Hospitals</button>
@@ -172,7 +172,7 @@ export default function App() {
             </div>
           </div>
           <div className="more-menu">
-            <button className={route === 'features' ? 'active' : ''} onClick={() => page('features')}>Modules <span>⌄</span></button>
+            <button className={route === 'features' ? 'active' : ''} onClick={() => page('features')}>Modules</button>
             <div className="dropdown mega">
               <button onClick={() => page('features')}>OPD &amp; EMR</button>
               <button onClick={() => page('features')}>IPD &amp; Ward</button>
@@ -186,7 +186,7 @@ export default function App() {
           <button className={route === 'technology' ? 'active' : ''} onClick={() => page('technology')}>Technology</button>
           <button className={route === 'why' ? 'active' : ''} onClick={() => page('why')}>Why MedoNext</button>
           <div className="more-menu">
-            <button>More <span>⌄</span></button>
+            <button>More</button>
             <div className="dropdown">
               <button onClick={() => page('case-studies')}>Case Studies</button>
               <button onClick={() => page('team')}>Our Team</button>

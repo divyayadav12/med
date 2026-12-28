@@ -598,3 +598,5 @@ p{line-height:1.6}
 .nav nav a.active{color:#0e7490;background:#ecfeff}
 .nav .btn{white-space:nowrap;border-radius:11px;padding:11px 20px;margin-left:8px}
 @media(max-width:1180px){.nav nav a,.nav nav .drop-btn{padding:8px 9px;font-size:14px}.logo small{display:none}}
+.more-menu:focus-within .dropdown{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.nav nav button{cursor:pointer}
