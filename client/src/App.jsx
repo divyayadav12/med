@@ -225,9 +225,6 @@ export default function App() {
               <button onClick={() => page('team')}>Our Team</button>
               <button onClick={() => page('careers')}>Careers</button>
               <button onClick={() => page('faq')}>FAQs</button>
-              <button onClick={() => page('privacy')}>Privacy Policy</button>
-              <button onClick={() => page('terms')}>Terms &amp; Conditions</button>
-              <a href="#admin">Admin Login</a>
             </div>
           </div>
           <button className={route === 'contact' ? 'active' : ''} onClick={() => page('contact')}>Contact</button>
@@ -557,11 +554,20 @@ export default function App() {
 
       {/* TERMS PAGE */}
       <section className="section narrow pg pg-terms">
-        <SectionHead kicker="Terms & Conditions" title="Terms & Conditions" text="The terms that apply when you use MedoNext HMS and this website." />
+        <SectionHead kicker="Terms & Conditions" title="Terms & Conditions" text="Welcome to MedoNext, the hospital management platform by Gour Software & Services Pvt. Ltd. By using our website or software, you accept the terms below — please read them carefully." />
         <div className="policy">
-          <h3>Use of the platform</h3><p>MedoNext HMS is provided by Gour Software &amp; Service, Indore, to hospitals and healthcare facilities under a written agreement covering modules, deployment, implementation, training and support.</p>
-          <h3>Customer responsibilities</h3><p>The hospital is responsible for the accuracy of data entered by its staff, for managing user access within its facility, and for obtaining patient consent where required.</p>
-          <h3>Demo requests</h3><p>Submitting a demo request allows our team to contact you about MedoNext HMS. Pricing is quoted in writing after understanding your facility; no price shown on this website is a binding offer.</p>
+          <h3>1. Acceptance of terms</h3><p>Using MedoNext means you accept these Terms &amp; Conditions. If you do not agree, please stop using the platform.</p>
+          <h3>2. Our services</h3><p>MedoNext is cloud-based hospital and clinic management software covering patient registration, OPD and IPD, billing, pharmacy, laboratory, radiology and reports, provided under a written agreement for your facility.</p>
+          <h3>3. Your account responsibility</h3><p>You are responsible for your login credentials and all activity under your account. Use strong passwords, manage staff access carefully, and never share logins.</p>
+          <h3>4. Payments &amp; subscription</h3><p>MedoNext works on a subscription model, billed as per your selected plan (monthly or yearly) and written quote. Non-payment may lead to temporary suspension of the account.</p>
+          <h3>5. License &amp; usage</h3><p>We grant your facility a limited, non-exclusive, non-transferable license to use the software for your internal hospital operations only.</p>
+          <h3>6. Data &amp; privacy</h3><p>Your data remains your property. We process it only to provide and improve the service, as described in our Privacy Policy.</p>
+          <h3>7. Restrictions</h3><p>You may not resell, duplicate, modify or reverse-engineer any part of the software without our written permission.</p>
+          <h3>8. Termination</h3><p>We may suspend or terminate accounts that violate these terms, misuse the platform, or delay payments beyond the agreed period.</p>
+          <h3>9. Limitation of liability</h3><p>MedoNext is not liable for indirect, incidental or consequential damages arising from use of the software.</p>
+          <h3>10. Governing law</h3><p>These terms are governed by Indian law, and disputes fall under the jurisdiction of Indore, Madhya Pradesh.</p>
+          <h3>Disclaimer</h3><p>MedoNext is a software tool that supports hospital operations; it is not a medical diagnostic system. While we strive for accuracy, reports and analytics should always be verified before clinical use. Your facility remains responsible for data-entry accuracy and for compliance with applicable healthcare standards such as NABL and ICMR where relevant.</p>
+          <h3>Demo requests</h3><p>Submitting a demo request allows our team to contact you. Pricing is quoted in writing after understanding your facility; no figure on this website is a binding offer.</p>
           <h3>Contact</h3><p>Questions about these terms: <a href="mailto:support@medonext.com">support@medonext.com</a> · +91 74899 56343.</p>
         </div>
       </section>
@@ -657,7 +663,10 @@ export default function App() {
         <div className="grid3">
           {[['Full-Stack Developer', 'React, Node.js, Express & MongoDB. Build modules used by hospitals every day.', 'Indore · Full-time'],
             ['Implementation & Support Executive', 'Train hospital staff, handle go-live and support customers on call & WhatsApp.', 'Indore · Full-time'],
-            ['Sales & Demo Executive', 'Give live product demos, understand hospital needs and close written quotes.', 'Indore · Full-time']]
+            ['Sales & Demo Executive', 'Give live product demos, understand hospital needs and close written quotes.', 'Indore · Full-time'],
+            ['UI/UX Designer', 'Design clean hospital screens doctors and nurses can use without training manuals.', 'Indore · Full-time'],
+            ['QA / Testing Executive', 'Test every module the way a busy hospital would — OPD rush, billing, pharmacy and reports.', 'Indore · Full-time'],
+            ['Digital Marketing Executive', 'Run campaigns and content that help hospitals discover MedoNext.', 'Indore · Full-time']]
             .map(([t, d, m]) => <Reveal key={t}><Tilt className="card mini big"><small>{m}</small><h3>{t}</h3><p>{d}</p><a className="btn small" href={`mailto:support@medonext.com?subject=${encodeURIComponent('Application: ' + t)}`}>Apply by Email →</a></Tilt></Reveal>)}
         </div>
         <Reveal className="center"><p>Don't see your role? Write to <a href="mailto:support@medonext.com">support@medonext.com</a> with your resume.</p></Reveal>
@@ -666,13 +675,19 @@ export default function App() {
 
       {/* PRIVACY PAGE */}
       <section className="section narrow pg pg-privacy">
-        <SectionHead kicker="Privacy Policy" title="Privacy Policy" text="How MedoNext HMS and Gour Software & Service handle your information." />
+        <SectionHead kicker="Privacy Policy" title="Privacy Policy" text="Your privacy matters to us. This page explains, in plain words, what information MedoNext collects, why we collect it, and the choices you have." />
         <div className="policy">
-          <h3>Information we collect</h3><p>Demo request details (name, hospital, phone, email, city), account details for authorised users, and hospital operational data entered by our customers into MedoNext HMS.</p>
-          <h3>How we use it</h3><p>To contact you about your demo, provide and support the software, train your staff, and improve our products. We do not sell personal information.</p>
-          <h3>Patient records & consent</h3><p>Patient records belong to the hospital and the patient. Records are shared only with patient consent, and role-based access controls who can see what.</p>
-          <h3>Data security</h3><p>Encrypted connections, role-based access, activity monitoring and automated backups protect your data.</p>
-          <h3>Contact</h3><p>Questions about privacy: <a href="mailto:support@medonext.com">support@medonext.com</a> · +91 74899 56343 · Gour Software &amp; Service, Indore.</p>
+          <h3>Your consent</h3><p>By using our website or software, you agree to the practices described here. If anything is unclear, write to us before sharing information.</p>
+          <h3>What we collect</h3><p>When you contact us or book a demo, we may collect your name, hospital or clinic name, phone, email and city. When your facility uses MedoNext, authorised users enter operational and patient data needed to run the hospital. We always make clear why a detail is being asked.</p>
+          <h3>How we use it</h3><p>To run and improve our website and software, respond to your enquiries, set up demos, train and support your team, send service updates, and keep the platform secure. We do not sell personal information.</p>
+          <h3>Patient records belong to you</h3><p>Patient records belong to the hospital and the patient. MedoNext processes this data only to provide the service, with role-based access controlling who can see what.</p>
+          <h3>Log files</h3><p>Like most websites, our servers keep standard logs — IP address, browser type, pages visited and time stamps — used for security, analytics and troubleshooting. These logs are not used to identify individual visitors.</p>
+          <h3>Cookies</h3><p>We use cookies to remember preferences and understand how the website is used. You can disable cookies in your browser settings; some features may then work differently.</p>
+          <h3>Third-party services</h3><p>Some features connect with third-party services (for example messaging or payment tools your hospital chooses). Their own privacy policies apply to data shared with them, and we have no control over their cookies or practices.</p>
+          <h3>Your data rights</h3><p>You may ask us to access, correct, update or delete your personal information, restrict how it is processed, or object to its use. Write to us and we will respond within one month.</p>
+          <h3>Children's privacy</h3><p>Our services are meant for healthcare facilities and professionals. We do not knowingly collect personal information from children under 13; if you believe a child has shared data with us, contact us and we will remove it.</p>
+          <h3>Data security</h3><p>Encrypted connections, role-based access, activity monitoring and automated backups protect your information.</p>
+          <h3>Contact</h3><p>Questions about privacy: <a href="mailto:support@medonext.com">support@medonext.com</a> · +91 74899 56343 · Gour Software &amp; Services Pvt. Ltd., Indore.</p>
         </div>
       </section>
 
@@ -695,6 +710,8 @@ export default function App() {
             <button onClick={() => go('modules')}>Modules</button>
             <button onClick={() => go('journey')}>Patient Journey</button>
             <button onClick={() => go('faq')}>FAQ</button>
+            <button onClick={() => page('privacy')}>Privacy Policy</button>
+            <button onClick={() => page('terms')}>Terms &amp; Conditions</button>
             <a href="#admin">Admin Login</a>
           </div>
           <div>
