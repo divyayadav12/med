@@ -287,6 +287,23 @@ export default function App() {
       </section>
 
 
+
+      <section className="section pg pg-about">
+        <SectionHead kicker="Who We Are" title={<>Gour Software &amp; Services — <span className="grad-text">23 years in healthcare</span></>} text="For over two decades we have built cloud-based hospital systems, EMR, medical billing and connected pharmacy and lab software for hospitals and clinics across India — helping hospitals control cost, staff save time, and patients receive better care. Most of our new customers arrive through referrals from existing ones." />
+        <div className="grid3 static-grid">
+          {[['Our Mission','Doctor-friendly, intelligent software that makes hospitals more efficient, more secure and more patient-focused — operations that are easier, faster and safer every day.'],
+            ['Our Vision','To be the hospital management platform Indian healthcare providers rely on as care keeps changing — simpler operations, empowered doctors, lower costs and billing that stays compliant.'],
+            ['Customer-First, Always','Every feature is designed around the people who use it daily: doctors, nurses, reception, pharmacy, lab and management.'],
+            ['Simple & Reliable','Built for doctors, not tech experts. If a screen needs a manual, we redesign the screen.'],
+            ['Long-Term Relationships','We grow with our partners. Onboarding, training and after-sales support stay with the same team that built your system.'],
+            ['Quality Without Compromise','Every release is checked strictly before it reaches your hospital — fast, secure and ready to scale with your beds and branches.'],
+            ['Dedicated Support','From first setup to daily questions, help is a call away — phone and WhatsApp support from people who know hospital work.'],
+            ['Our Philosophy','Trustworthy in what we promise, helpful when you call, straightforward in how we work — no complexity, no jargon.'],
+            ['More Than Software','We do not just install a system; we give your hospital a working edge — connected departments, clear numbers and calmer counters.']]
+            .map(([t, d]) => <Reveal key={t}><div className="card mini big"><h3>{t}</h3><p>{d}</p><button className="card-btn" onClick={() => page('contact')}>Book a Demo →</button></div></Reveal>)}
+        </div>
+      </section>
+
       {/* IMPACT — Sheryians-style big heading + tall image cards */}
       <section className="section impact pg pg-home pg-why">
         <Reveal className="impact-head">
@@ -362,7 +379,8 @@ export default function App() {
           {[['1 · Understand', 'We study your beds, departments, billing flow and current registers or software.'],
             ['2 · Configure', 'Modules, users, roles, charges, pharmacy stock and lab tests are set up for your hospital.'],
             ['3 · Train', 'Reception, doctors, nurses, pharmacy, lab and billing staff get role-wise hands-on training.'],
-            ['4 · Go live & support', 'Go-live handholding, phone/WhatsApp support and regular updates after launch.']]
+            ['4 · Go live & support', 'Go-live handholding, phone/WhatsApp support and regular updates after launch.'],
+            ['5 · Grow with you', 'New departments, branches and modules are added on the same platform as your hospital grows.']]
             .map(([t, d], i) => <Reveal key={t} delay={i * 70}><Tilt className="card mini big"><h3>{t}</h3><p>{d}</p></Tilt></Reveal>)}
         </div>
       </section>
