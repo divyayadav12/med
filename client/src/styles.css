@@ -715,3 +715,5 @@ body{overflow-x:hidden}
 @media(max-width:640px){.bento-cell.wide{grid-column:span 1}}
 .card-btn{margin-top:18px;background:linear-gradient(120deg,var(--brand),var(--brand2));color:#fff;border:0;border-radius:999px;padding:11px 22px;font-weight:800;font-size:14px;cursor:pointer;transition:.25s}
 .card-btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(11,79,113,.28)}
+.card,.card.mini,.card.big,.bento-cell,.review-card{border:2px solid #9fc9da!important;border-top:5px solid #0e7490!important}
+.image-card{border:2px solid #9fc9da!important;border-top:2px solid #9fc9da!important}
