@@ -698,3 +698,8 @@ body{overflow-x:hidden}
 .impact-card:hover::after{background:linear-gradient(105deg,rgba(4,32,51,.62) 0%,rgba(6,52,78,.38) 45%,rgba(8,80,110,.16) 100%)}
 .footer-name{font-size:clamp(90px,17.5vw,260px);-webkit-text-stroke:2.5px rgba(11,79,113,.85)}
 .footer-name:hover{-webkit-text-stroke:2.5px var(--brand)}
+.contact-side{display:grid;grid-template-columns:1fr 1fr;gap:26px 32px;margin-top:38px;text-align:left}
+.contact-side h3{font-size:18px;margin:0 0 8px;color:var(--brand)}
+.contact-side p{margin:0;color:#475569;line-height:1.65}
+.contact-side a{color:var(--brand2);font-weight:700}
+@media(max-width:640px){.contact-side{grid-template-columns:1fr}}

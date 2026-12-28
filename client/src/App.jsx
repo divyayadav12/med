@@ -417,7 +417,12 @@ export default function App() {
             <li><b>30-minute walkthrough</b> with your workflow on screen, not a generic tour.</li>
             <li><b>Written quote</b> based on beds, modules and deployment — no obligation.</li>
           </ol>
-          <p className="contact">Prefer to talk first? <a href="mailto:support@medonext.com">support@medonext.com</a> · <a href="tel:+917489956343">+91 74899 56343</a> (Mon–Fri, 10am–7pm)<br />Gour Software & Service, Indore</p>
+          <div className="contact-side">
+            <div><h3>✉ Email us</h3><p><a href="mailto:support@medonext.com">support@medonext.com</a><br />We reply within 24 hours.</p></div>
+            <div><h3>☎ Give us a ring</h3><p><a href="tel:+917489956343">+91 74899 56343</a><br />Available Mon–Fri, 10am–7pm</p></div>
+            <div><h3>⌂ Corporate Office</h3><p>Singapore Township Annex, Main Road, Talawali Chanda, Mangliya, Indore, Madhya Pradesh 453771</p></div>
+            <div><h3>⌂ Marketing Office</h3><p>213, BM Tower, Sapna Sangeeta Rd, Old Agrawal Nagar, Indore, Madhya Pradesh 452001</p></div>
+          </div>
         </div>
         <DemoForm />
       </section>
