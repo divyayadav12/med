@@ -151,7 +151,7 @@ export default function App() {
   const page = (name) => { location.hash = name; };
   useEffect(() => { document.body.dataset.route = route; }, [route]);
   useEffect(() => {
-    const rows = [...document.querySelectorAll('.section .grid3,.section .grid4,.section .grid2,.impact-grid,.auto-cards .static-grid')];
+    const rows = [...document.querySelectorAll('.section .grid3,.section .grid4,.section .grid2,.auto-cards .static-grid')];
     const state = rows.map(el => ({ el, dir: 1, pause: false }));
     state.forEach(st => {
       st.el.addEventListener('mouseenter', () => st.pause = true);
@@ -282,12 +282,21 @@ export default function App() {
           <h2>How We Are Doing It Faster<br />And Better Than Others!</h2>
         </Reveal>
         <div className="impact-grid">
-          {by('gallery').map((g, i) => (
-            <Reveal key={g._id || g.title} delay={i * 100} className={i === 1 ? 'impact-mid' : ''}>
+          {[
+            ['Doctors on one record', 'Consultation, history and orders from a single screen.', 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=900&q=80'],
+            ['Wards that stay in sync', 'Bed status, nursing notes and rounds updated live.', 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=900&q=80'],
+            ['Lab reports, faster', 'Barcode samples and reports back on the patient record.', 'https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=900&q=80'],
+            ['Pharmacy without queues', 'Prescriptions reach the counter before the patient.', 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=900&q=80'],
+            ['Billing without hunting', 'Every charge captured where care happens.', 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=80'],
+            ['Reception that moves', 'Token, queue and registration in seconds.', 'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=900&q=80'],
+            ['Management, in real time', 'Occupancy, collections and department load daily.', 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80'],
+            ['Support from people', '23 years in healthcare, training and go-live help.', 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=80'],
+          ].map(([title, desc, img], i) => (
+            <Reveal key={title} delay={(i % 4) * 90} className={i % 4 === 1 ? 'impact-mid' : ''}>
               <Tilt className="impact-card">
-                <img src={g.image} alt={g.title} loading="lazy" onError={e => e.currentTarget.remove()} />
+                <img src={img} alt={title} loading="lazy" onError={e => e.currentTarget.remove()} />
                 <span className="impact-arrow">↗</span>
-                <div className="impact-caption"><h3>{g.title}</h3><p>{g.description}</p></div>
+                <div className="impact-caption"><h3>{title}</h3><p>{desc}</p></div>
               </Tilt>
             </Reveal>
           ))}
