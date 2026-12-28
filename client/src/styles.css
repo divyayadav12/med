@@ -587,3 +587,14 @@ p{line-height:1.6}
 .ops-status.st-awaiting-triage{background:#fffbeb;color:#b45309;border-color:#fde68a}
 .ops-status.st-scheduled{background:#f8fafc;color:#475569;border-color:#e2e8f0}
 .ops-status.st-checked-in{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
+
+/* Navbar redesign */
+.nav{max-width:1280px;margin:14px auto 0;padding:10px 18px;border-radius:18px;gap:18px;flex-wrap:nowrap}
+.logo{white-space:nowrap;gap:10px}
+.logo small{white-space:nowrap;font-size:11px;letter-spacing:.02em}
+.nav nav{display:flex;align-items:center;gap:4px;flex-wrap:nowrap;margin-left:auto}
+.nav nav a,.nav nav .drop-btn{white-space:nowrap;padding:9px 13px;border-radius:10px;font-size:15px;font-weight:600;color:#262626;transition:background .2s,color .2s}
+.nav nav a:hover,.nav nav .drop-btn:hover{background:#f0fdfa;color:#0e7490}
+.nav nav a.active{color:#0e7490;background:#ecfeff}
+.nav .btn{white-space:nowrap;border-radius:11px;padding:11px 20px;margin-left:8px}
+@media(max-width:1180px){.nav nav a,.nav nav .drop-btn{padding:8px 9px;font-size:14px}.logo small{display:none}}
