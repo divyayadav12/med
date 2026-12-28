@@ -3,7 +3,7 @@
     {
       "type": "module",
       "title": "OPD & EMR",
-      "subtitle": "Appointment · Queue · Prescription",
+      "subtitle": "Appointment \u00b7 Queue \u00b7 Prescription",
       "description": "Token, doctor queue, history, prescription and test orders from one screen.",
       "image": "https://advance.softy.care/assets/real/Medonext-HMS-dashboard-1-e1760608856179.png",
       "order": 1
@@ -11,7 +11,7 @@
     {
       "type": "module",
       "title": "IPD & Ward",
-      "subtitle": "Beds · Nursing · Rounds",
+      "subtitle": "Beds \u00b7 Nursing \u00b7 Rounds",
       "description": "Bed status, nursing notes, doctor rounds and charges stay connected during admission.",
       "image": "https://advance.softy.care/assets/real/Benefits-at-a-Glance-1st-e1761657072978.png",
       "order": 2
@@ -19,7 +19,7 @@
     {
       "type": "module",
       "title": "Laboratory",
-      "subtitle": "Barcode · Analyser · Reports",
+      "subtitle": "Barcode \u00b7 Analyser \u00b7 Reports",
       "description": "Barcode samples move to the lab and reports return directly to the patient record.",
       "image": "https://advance.softy.care/assets/real/brain.webp",
       "order": 3
@@ -27,7 +27,7 @@
     {
       "type": "module",
       "title": "Pharmacy",
-      "subtitle": "Stock · Expiry · Barcode Billing",
+      "subtitle": "Stock \u00b7 Expiry \u00b7 Barcode Billing",
       "description": "Prescriptions reach the counter while stock and expiry update with every dispense.",
       "image": "https://advance.softy.care/assets/real/Pharmacy-Management-150x150.png",
       "order": 4
@@ -35,7 +35,7 @@
     {
       "type": "module",
       "title": "Billing & Finance",
-      "subtitle": "GST · Insurance · Collections",
+      "subtitle": "GST \u00b7 Insurance \u00b7 Collections",
       "description": "OPD/IPD billing, multi-payment, discounts, insurance and audit-ready collection reports.",
       "image": "https://advance.softy.care/assets/real/Benefits-at-a-Glance-2nd-e1761657107120.png",
       "order": 5
@@ -43,7 +43,7 @@
     {
       "type": "module",
       "title": "Radiology",
-      "subtitle": "Imaging · Templates · Review",
+      "subtitle": "Imaging \u00b7 Templates \u00b7 Review",
       "description": "Image uploads, report templates, voice-to-text and doctor review in one workflow.",
       "image": "https://advance.softy.care/assets/real/target.webp",
       "order": 6
@@ -51,7 +51,7 @@
     {
       "type": "module",
       "title": "HR & Staff",
-      "subtitle": "Attendance · Payroll · Roles",
+      "subtitle": "Attendance \u00b7 Payroll \u00b7 Roles",
       "description": "Attendance, shifts, payroll, leave and role permissions for every department.",
       "image": "https://advance.softy.care/assets/real/globe.webp",
       "order": 7
@@ -59,7 +59,7 @@
     {
       "type": "module",
       "title": "AI Analytics",
-      "subtitle": "MIS · KPI · Prediction",
+      "subtitle": "MIS \u00b7 KPI \u00b7 Prediction",
       "description": "Revenue, occupancy, patient flow and department load with predictive alerts.",
       "image": "https://advance.softy.care/assets/real/art.webp",
       "order": 8
@@ -67,7 +67,7 @@
     {
       "type": "module",
       "title": "Mobile Apps",
-      "subtitle": "Doctor · Patient · Management",
+      "subtitle": "Doctor \u00b7 Patient \u00b7 Management",
       "description": "Separate mobile experiences with critical alerts and reporting on the move.",
       "image": "https://advance.softy.care/assets/real/Medonext-HMS-mobile-login-1-e1760610516991.png",
       "order": 9
@@ -114,7 +114,7 @@
     },
     {
       "type": "product",
-      "title": "SoftyCare · Jourlix · Smart HR",
+      "title": "SoftyCare \u00b7 Jourlix \u00b7 Smart HR",
       "subtitle": "AI clinic + HR suite",
       "description": "Fast AI EMR, doctor earnings diary, attendance, roles and payroll.",
       "image": "https://advance.softy.care/assets/real/globe.webp",
@@ -131,7 +131,7 @@
     {
       "type": "gallery",
       "title": "Mobile App Login",
-      "subtitle": "Doctor · Patient · Management",
+      "subtitle": "Doctor \u00b7 Patient \u00b7 Management",
       "description": "Secure mobile access for every role in the hospital.",
       "image": "https://advance.softy.care/assets/real/Medonext-HMS-mobile-login-1-e1760610516991.png",
       "order": 2
@@ -360,6 +360,54 @@
       "facilityType": "Clinic group",
       "rating": 5,
       "message": "Prescription, history and lab orders on one screen means less paperwork and more time with patients.",
+      "approved": true
+    },
+    {
+      "name": "Nursing Superintendent",
+      "role": "Nursing Head",
+      "facilityType": "Multi-specialty hospital",
+      "rating": 5,
+      "message": "Ward rounds, vitals and medication notes are finally in one place. Handover takes minutes now.",
+      "approved": true
+    },
+    {
+      "name": "Lab Manager",
+      "role": "Laboratory Head",
+      "facilityType": "Diagnostic center",
+      "rating": 5,
+      "message": "Barcode tracking ended sample confusion. Reports reach the doctor without phone calls.",
+      "approved": true
+    },
+    {
+      "name": "Reception Head",
+      "role": "Front Desk Lead",
+      "facilityType": "Nursing home",
+      "rating": 5,
+      "message": "Token queue is visible to every counter. Peak-hour OPD feels controlled.",
+      "approved": true
+    },
+    {
+      "name": "Clinic Owner",
+      "role": "Personal Doctor",
+      "facilityType": "Specialty clinic",
+      "rating": 5,
+      "message": "My case papers, prescriptions and follow-ups are configured exactly for my practice.",
+      "approved": true
+    },
+    {
+      "name": "Finance Manager",
+      "role": "Accounts Head",
+      "facilityType": "Hospital group",
+      "rating": 5,
+      "message": "Daily collections reconcile the same day. Month-end no longer means register hunting.",
+      "approved": true
+    },
+    {
+      "name": "Radiology Head",
+      "role": "Imaging Lead",
+      "facilityType": "Multi-specialty hospital",
+      "rating": 5,
+      "message": "Orders arrive with clinical context and reports attach straight to the patient record.",
       "approved": true
     }
   ]

@@ -141,7 +141,7 @@ export default function App() {
     };
     addEventListener('scroll', onScroll, { passive: true });
     api('/content').then(d => Array.isArray(d) && d.length && setContent(d)).catch(() => {});
-    api('/reviews').then(d => Array.isArray(d) && d.length && setReviews(d)).catch(() => {});
+    api('/reviews').then(d => { if (Array.isArray(d) && d.length) setReviews([...d, ...fallback.reviews.filter(f => !d.some(x => x.name === f.name))]); }).catch(() => {});
     return () => { removeEventListener('hashchange', onHash); removeEventListener('scroll', onScroll); };
   }, []);
 
