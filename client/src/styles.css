@@ -717,3 +717,5 @@ body{overflow-x:hidden}
 .card-btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(11,79,113,.28)}
 .card,.card.mini,.card.big,.bento-cell,.review-card{border:2px solid #9fc9da!important;border-top:5px solid #0e7490!important}
 .image-card{border:2px solid #9fc9da!important;border-top:2px solid #9fc9da!important}
+.stack-card{border:2px solid #9fc9da!important;border-top:5px solid #0e7490!important}
+.stack-right{border:2px solid #cfe6ef!important}
