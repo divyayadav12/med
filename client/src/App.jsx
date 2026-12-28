@@ -699,10 +699,22 @@ export default function App() {
             ['Digital Marketing Executive', 'Run campaigns and content that help hospitals discover MedoNext.', 'Indore · Full-time']]
             .map(([t, d, m]) => <Reveal key={t}><Tilt className="card mini big"><small>{m}</small><h3>{t}</h3><p>{d}</p><a className="btn small" href={`mailto:support@medonext.com?subject=${encodeURIComponent('Application: ' + t)}`}>Apply by Email →</a></Tilt></Reveal>)}
         </div>
-        <div className="careers-form card">
-          <h3>Apply online</h3>
-          <p>We are not just hiring — we are investing in people who want to make a difference. If you are passionate, curious and ready to grow, fill the form below and our team will reach out.</p>
-          <iframe title="MedoNext Careers Application Form" src="https://docs.google.com/forms/d/e/1FAIpQLSe_HTEaeOXcyZwffLEj3my_aI50Ds6JB1A3AvaALiAmKt2xeA/viewform?embedded=true" loading="lazy">Loading…</iframe>
+        <div className="careers-form">
+          <div className="careers-form-side">
+            <span className="dr-kicker">MedoNext Careers</span>
+            <h3>Apply <span className="grad-text-light">online</span></h3>
+            <p>We are not just hiring — we are investing in people who want to make a difference. If you are passionate, curious and ready to grow, you will fit right in.</p>
+            <ul>
+              <li>✓ Build software hospitals use every day</li>
+              <li>✓ Learn from a team with 23 years in healthcare</li>
+              <li>✓ Developers, designers, marketers &amp; consultants</li>
+              <li>✓ Indore office · Support 10 AM – 7 PM IST</li>
+            </ul>
+            <p className="careers-note">Fill the form and our team will reach out. Prefer email? <a href="mailto:support@medonext.com">support@medonext.com</a></p>
+          </div>
+          <div className="careers-form-frame">
+            <iframe title="MedoNext Careers Application Form" src="https://docs.google.com/forms/d/e/1FAIpQLSe_HTEaeOXcyZwffLEj3my_aI50Ds6JB1A3AvaALiAmKt2xeA/viewform?embedded=true" loading="lazy">Loading…</iframe>
+          </div>
         </div>
         <Reveal className="center"><p>Don't see your role? Write to <a href="mailto:support@medonext.com">support@medonext.com</a> with your resume.</p></Reveal>
       </section>
