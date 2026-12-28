@@ -500,6 +500,10 @@ export default function App() {
 
       {/* LEGACY / TRUST */}
       <section className="section pg pg-home pg-about legacy">
+        <video className="legacy-video" autoPlay muted loop playsInline preload="metadata" poster="https://images.unsplash.com/photo-1551601651-2a8555f1a136?auto=format&fit=crop&w=1800&q=80">
+          <source src="https://videos.pexels.com/video-files/7578552/7578552-hd_1920_1080_30fps.mp4" type="video/mp4" />
+        </video>
+        <button className="video-toggle" onClick={e => { const v = e.currentTarget.parentElement.querySelector('video'); if (v.paused) { v.play(); e.currentTarget.textContent = '❚❚ Pause video'; } else { v.pause(); e.currentTarget.textContent = '▶ Play video'; } }}>❚❚ Pause video</button>
         <div className="legacy-grid">
           <div>
             <span className="kicker">23 Years in Healthcare</span>
