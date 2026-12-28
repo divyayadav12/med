@@ -600,3 +600,5 @@ p{line-height:1.6}
 @media(max-width:1180px){.nav nav a,.nav nav .drop-btn{padding:8px 9px;font-size:14px}.logo small{display:none}}
 .more-menu:focus-within .dropdown{opacity:1;visibility:visible;transform:none;pointer-events:auto}
 .nav nav button{cursor:pointer}
+body[data-route^="sol-"] .pg,body[data-route^="mod-"] .pg{display:none!important}
+.detail-page{max-width:1240px;margin:0 auto}

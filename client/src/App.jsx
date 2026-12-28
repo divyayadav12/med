@@ -98,6 +98,21 @@ function ImageCard({ item, tall }) {
   );
 }
 
+const DETAIL_PAGES = {
+  'sol-multi': { kicker: 'Solutions', title: 'Multi-specialty Hospitals', text: 'OPD, IPD, laboratory, pharmacy, radiology and billing on one record, so high patient volume does not mean high confusion.', points: [['One patient record across departments','Registration, consultation, investigations, dispensing and billing all read and write the same record. No re-typing, no duplicate files.'],['Department queues that stay in sync','Token queues, ward census and lab workload update live for every counter.'],['Management numbers daily','Occupancy, collections and department load visible without waiting for month-end registers.']] },
+  'sol-small': { kicker: 'Solutions', title: 'Small & Medium Hospitals', text: 'A practical system your existing staff can learn quickly, with implementation and training handled by our team.', points: [['Go live without a big IT team','Setup, data preparation and staff training are handled by the MedoNext team during implementation.'],['Only the modules you need','Start with OPD, pharmacy and billing; add lab, IPD or radiology when you grow.'],['Configured to your tariffs','Your consultation fees, packages and discounts are set up exactly as you charge today.']] },
+  'sol-nursing': { kicker: 'Solutions', title: 'Nursing Homes', text: 'Registration, admission, ward care and billing simplified for lean teams that cannot afford administrative overhead.', points: [['Admission to discharge, one flow','Bed allotment, nursing notes, doctor rounds and discharge summary in one place.'],['Billing captured at the bedside','Every medicine, test and procedure posts to the bill as it happens.'],['Clear discharge summaries','Summaries prepared from the treatment record, ready to print and hand over.']] },
+  'sol-clinic': { kicker: 'Solutions', title: 'Specialty Clinics', text: 'Appointments, consultation records and prescriptions for single-specialty and personal doctor practices.', points: [['Fast OPD for personal doctors','Token, queue, e-prescription and follow-up reminders in a screen built for speed.'],['Your case papers, your format','Consultation forms configured for your specialty — not a generic template.'],['Patient history in one click','Past visits, reports and prescriptions open together during consultation.']] },
+  'sol-diagnostic': { kicker: 'Solutions', title: 'Diagnostic Centers', text: 'Sample tracking, report formats and referring-doctor workflows for laboratories and imaging centers.', points: [['Barcode sample tracking','Every sample tracked from collection to report, with status visible at the counter.'],['Report formats your doctors trust','Normal ranges, templates and signatures configured per test.'],['Referring doctor records','Referrals, commissions and report delivery tracked without separate registers.']] },
+  'sol-groups': { kicker: 'Solutions', title: 'Hospital Groups', text: 'Multiple facilities on one platform, with group-level reporting and facility-level control.', points: [['Every facility, one dashboard','Occupancy, revenue and operations compared across your hospitals in real time.'],['Shared masters, local control','Common tariffs and item masters with facility-level roles and permissions.'],['Scales as you add hospitals','New facilities are configured on the same platform without rebuilding the system.']] },
+  'mod-opd': { kicker: 'Modules', title: 'OPD & EMR', text: 'Registration, token queue, consultation, e-prescription and test orders on one patient record.', points: [['Queue the whole hospital can see','Doctors, pharmacy and lab see the same live queue and orders.'],['E-prescription that reaches pharmacy','Prescribed medicines appear at the pharmacy counter before the patient does.'],['History without searching files','Previous visits, reports and prescriptions open with the current consultation.']] },
+  'mod-ipd': { kicker: 'Modules', title: 'IPD & Ward', text: 'Admission, bed management, nursing care, doctor rounds and discharge in one flow.', points: [['Live bed status','Reception, nursing and management see the same occupancy, updated instantly.'],['Nursing and rounds documented','Vitals, medication administration and round notes recorded at the bedside.'],['Discharge without delay','Summary and final bill prepared from the treatment record itself.']] },
+  'mod-lab': { kicker: 'Modules', title: 'Laboratory', text: 'Test orders, barcode sample tracking, result entry and report delivery connected to the patient record.', points: [['Orders flow from OPD and wards','No separate requisition slips; orders arrive with patient and doctor details.'],['Barcode-tracked samples','Collection, processing and reporting status visible at every step.'],['Reports on the patient record','Results attach to the visit and are visible to the treating doctor immediately.']] },
+  'mod-pharmacy': { kicker: 'Modules', title: 'Pharmacy', text: 'Dispensing against e-prescriptions, batch and expiry control, and stock that matches the shelf.', points: [['Dispense against the prescription','Medicines, dosage and quantity come straight from the doctor\'s order.'],['Expiry and batch control','Near-expiry stock flagged before it becomes a loss.'],['Billing posts automatically','Every dispense adds to the patient bill without re-entry.']] },
+  'mod-billing': { kicker: 'Modules', title: 'Billing & Finance', text: 'Charges captured where care happens, packages and discounts handled cleanly, collections visible daily.', points: [['No charge remembered at discharge','Tests, medicines and procedures post to the bill as they happen.'],['Packages, TPA and discounts','Your tariff structures configured exactly as your hospital charges.'],['Daily collection clarity','Counter-wise and mode-wise collections reconciled the same day.']] },
+  'mod-radiology': { kicker: 'Modules', title: 'Radiology', text: 'Imaging orders, scheduling and reporting connected to OPD, IPD and billing.', points: [['Orders with clinical context','Study requests arrive with diagnosis and referring doctor details.'],['Scheduling without clashes','Machine slots and patient appointments managed in one calendar.'],['Reports on the record','Findings attach to the patient file for the treating team.']] },
+};
+
 export default function App() {
   const [route, setRoute] = useState(location.hash.replace('#', '') || 'home');
   const [content, setContent] = useState(fallback.content);
@@ -163,23 +178,23 @@ export default function App() {
           <div className="more-menu">
             <button className={route === 'solutions' ? 'active' : ''} onClick={() => page('solutions')}>Solutions</button>
             <div className="dropdown mega">
-              <button onClick={() => page('solutions')}>Multi-specialty Hospitals</button>
-              <button onClick={() => page('solutions')}>Small &amp; Medium Hospitals</button>
-              <button onClick={() => page('solutions')}>Nursing Homes</button>
-              <button onClick={() => page('solutions')}>Specialty Clinics</button>
-              <button onClick={() => page('solutions')}>Diagnostic Centers</button>
-              <button onClick={() => page('solutions')}>Hospital Groups</button>
+              <button onClick={() => page('sol-multi')}>Multi-specialty Hospitals</button>
+              <button onClick={() => page('sol-small')}>Small &amp; Medium Hospitals</button>
+              <button onClick={() => page('sol-nursing')}>Nursing Homes</button>
+              <button onClick={() => page('sol-clinic')}>Specialty Clinics</button>
+              <button onClick={() => page('sol-diagnostic')}>Diagnostic Centers</button>
+              <button onClick={() => page('sol-groups')}>Hospital Groups</button>
             </div>
           </div>
           <div className="more-menu">
             <button className={route === 'features' ? 'active' : ''} onClick={() => page('features')}>Modules</button>
             <div className="dropdown mega">
-              <button onClick={() => page('features')}>OPD &amp; EMR</button>
-              <button onClick={() => page('features')}>IPD &amp; Ward</button>
-              <button onClick={() => page('features')}>Laboratory</button>
-              <button onClick={() => page('features')}>Pharmacy</button>
-              <button onClick={() => page('features')}>Billing &amp; Finance</button>
-              <button onClick={() => page('features')}>Radiology</button>
+              <button onClick={() => page('mod-opd')}>OPD &amp; EMR</button>
+              <button onClick={() => page('mod-ipd')}>IPD &amp; Ward</button>
+              <button onClick={() => page('mod-lab')}>Laboratory</button>
+              <button onClick={() => page('mod-pharmacy')}>Pharmacy</button>
+              <button onClick={() => page('mod-billing')}>Billing &amp; Finance</button>
+              <button onClick={() => page('mod-radiology')}>Radiology</button>
               <button onClick={() => page('product')}>All Products</button>
             </div>
           </div>
@@ -547,6 +562,20 @@ export default function App() {
           <div className="bento-cell wide accent"><span>Customization</span><h3>Configured around your hospital, in 23 years of practice</h3><p>Workflows, forms, roles, tariffs and reports are set up for your departments during implementation, with staff training and go-live support from the team that built it.</p><button className="btn small" onClick={() => page('contact')}>Book a Demo</button></div>
         </div>
       </section>
+
+
+      {/* DETAIL PAGES (dropdown items) */}
+      {DETAIL_PAGES[route] && (
+        <section className="section detail-page">
+          <SectionHead kicker={DETAIL_PAGES[route].kicker} title={DETAIL_PAGES[route].title} text={DETAIL_PAGES[route].text} />
+          <div className="bento">
+            {DETAIL_PAGES[route].points.map((pt, i) => (
+              <div className={`bento-cell ${i === 0 ? 'wide' : ''}`} key={pt[0]}><span>{DETAIL_PAGES[route].kicker}</span><h3>{pt[0]}</h3><p>{pt[1]}</p></div>
+            ))}
+            <div className="bento-cell accent"><span>Next step</span><h3>See it configured for your facility</h3><p>Book a personalized demo and our team will walk through this setup with your own workflows, roles and reports.</p><button className="btn small" onClick={() => page('contact')}>Book a Demo</button></div>
+          </div>
+        </section>
+      )}
 
       {/* CAREERS PAGE */}
       <section className="section pg pg-careers">
