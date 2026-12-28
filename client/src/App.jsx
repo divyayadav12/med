@@ -78,7 +78,13 @@ const faqs = [
   ['Will our staff actually use it?', 'Setup, training and support come with a person, not only a PDF. In the demo, run your own hospital workflow and judge the screens with your team.'],
   ['How is pricing decided?', 'Your written quote is built from beds/facility size, departments and modules, and deployment/support — discussed openly in the demo.'],
   ['Is it ABDM / ABHA ready?', 'ABHA creation and linking happen at registration, records move only with patient consent, and role-based access controls who sees what. Supporting documents are shared and verified at the demo.'],
-  ['Can we start with a few modules?', 'Yes. Switch on the modules your departments will actually use — OPD, IPD, pharmacy, lab, billing and more — and grow from there.']
+  ['Can we start with a few modules?', 'Yes. Switch on the modules your departments will actually use — OPD, IPD, pharmacy, lab, billing and more — and grow from there.'],
+  ['How long does implementation take?', 'Most hospitals go live in days, not months. Our team configures your departments, tariffs and roles, trains your staff, and stays with you through go-live.'],
+  ['Can MedoNext be customized for our hospital?', 'Yes — customization is our differentiator. Workflows, forms, case papers, reports and roles are configured around how your hospital actually works, during implementation.'],
+  ['Does it work for personal doctors and small clinics?', 'Yes. Personal doctors and specialty clinics use MedoNext for appointments, OPD, e-prescription and follow-ups, with screens built for speed.'],
+  ['What support do we get after go-live?', 'Training and support come with a person, not only a manual. Gour Software & Service has worked in healthcare for 23 years and supports hospitals after go-live.'],
+  ['Can we see a demo with our own workflow?', 'Yes. Book a personalized demo and our team will walk through your departments, roles and reports on the actual system.'],
+  ['Is our patient data secure?', 'Role-based access controls who sees what, and records move only with patient consent. Access for each staff role is configured during setup.']
 ];
 
 function SectionHead({ kicker, title, text }) {
@@ -355,7 +361,7 @@ export default function App() {
       {/* TEAM */}
       <section id="team" className="section pg pg-team pg-about">
         <SectionHead kicker="Team" title="People behind the product" text="Board members and the developer, sales & marketing team behind MedoNext. Managed from the admin CMS." />
-        <div className="grid4">
+        <div className="team-grid">
           {by('team').map((t, i) => (
             <Reveal key={t._id || t.title} delay={(i % 4) * 70}><Tilt className="card team-card">
               <img src={t.image} alt={t.title} loading="lazy" onError={e => e.currentTarget.remove()} />

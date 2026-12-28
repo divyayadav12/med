@@ -611,3 +611,22 @@ body[data-route^="sol-"] .pg,body[data-route^="mod-"] .pg{display:none!important
 .legacy-video{opacity:.85}
 .legacy::after{background:linear-gradient(100deg,rgba(4,32,51,.62) 25%,rgba(4,47,66,.28) 70%,rgba(4,47,66,.12))}
 .legacy{background:#0b3b54}
+
+/* Wider layout, bigger cards, less side margin */
+.section{max-width:1440px;margin:0 auto;padding:84px 28px}
+.hero,.legacy,.footer{max-width:1440px;margin-left:auto;margin-right:auto}
+.nav{max-width:1400px}
+.grid3,.grid4,.grid2,.impact-grid,.auto-cards{gap:22px}
+.grid4 .card,.grid3 .card{min-width:330px}
+.card{padding:28px}
+.card h3{font-size:21px}
+.impact-grid .card{min-width:360px;min-height:480px}
+.logo-card{min-width:280px;padding:22px 28px}
+.bento{max-width:1340px}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;max-width:1340px;margin:0 auto}
+.team-card{text-align:center;padding:34px 22px;animation:cardFloat 6s ease-in-out infinite}
+.team-card img{width:150px;height:150px;border-radius:50%;object-fit:cover;object-position:top;margin:0 auto 18px;border:4px solid #ecfeff;box-shadow:0 18px 36px rgba(14,116,144,.22)}
+.team-card:nth-child(2n){animation-delay:1.2s}
+@keyframes cardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media(max-width:1100px){.team-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.team-grid{grid-template-columns:1fr}.section{padding:56px 16px}.grid4 .card,.grid3 .card{min-width:270px}}
