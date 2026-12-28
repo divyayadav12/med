@@ -719,3 +719,6 @@ body{overflow-x:hidden}
 .image-card{border:2px solid #9fc9da!important;border-top:2px solid #9fc9da!important}
 .stack-card{border:2px solid #9fc9da!important;border-top:5px solid #0e7490!important}
 .stack-right{border:2px solid #cfe6ef!important}
+.stack-card{display:grid;grid-template-columns:1fr 1.1fr;gap:36px;align-items:center}
+.stack-left{max-width:560px}
+@media(max-width:900px){.stack-card{grid-template-columns:1fr;gap:24px}}
