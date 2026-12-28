@@ -160,32 +160,56 @@ export default function App() {
         <nav className={menu ? 'open' : ''}>
           <button className={route === 'home' ? 'active' : ''} onClick={() => page('home')}>Home</button>
           <button className={route === 'about' ? 'active' : ''} onClick={() => page('about')}>About Us</button>
-          <button className={route === 'product' ? 'active' : ''} onClick={() => page('product')}>Product</button>
-          <button className={route === 'case-studies' ? 'active' : ''} onClick={() => page('case-studies')}>Case Studies</button>
-          <button className={route === 'careers' ? 'active' : ''} onClick={() => page('careers')}>Careers</button>
+          <div className="more-menu">
+            <button className={route === 'solutions' ? 'active' : ''} onClick={() => page('solutions')}>Solutions <span>⌄</span></button>
+            <div className="dropdown mega">
+              <button onClick={() => page('solutions')}>Multi-specialty Hospitals</button>
+              <button onClick={() => page('solutions')}>Small &amp; Medium Hospitals</button>
+              <button onClick={() => page('solutions')}>Nursing Homes</button>
+              <button onClick={() => page('solutions')}>Specialty Clinics</button>
+              <button onClick={() => page('solutions')}>Diagnostic Centers</button>
+              <button onClick={() => page('solutions')}>Hospital Groups</button>
+            </div>
+          </div>
+          <div className="more-menu">
+            <button className={route === 'features' ? 'active' : ''} onClick={() => page('features')}>Modules <span>⌄</span></button>
+            <div className="dropdown mega">
+              <button onClick={() => page('features')}>OPD &amp; EMR</button>
+              <button onClick={() => page('features')}>IPD &amp; Ward</button>
+              <button onClick={() => page('features')}>Laboratory</button>
+              <button onClick={() => page('features')}>Pharmacy</button>
+              <button onClick={() => page('features')}>Billing &amp; Finance</button>
+              <button onClick={() => page('features')}>Radiology</button>
+              <button onClick={() => page('product')}>All Products</button>
+            </div>
+          </div>
+          <button className={route === 'technology' ? 'active' : ''} onClick={() => page('technology')}>Technology</button>
+          <button className={route === 'why' ? 'active' : ''} onClick={() => page('why')}>Why MedoNext</button>
           <div className="more-menu">
             <button>More <span>⌄</span></button>
             <div className="dropdown">
+              <button onClick={() => page('case-studies')}>Case Studies</button>
               <button onClick={() => page('team')}>Our Team</button>
-              <button onClick={() => page('contact')}>Contact</button>
-              <button onClick={() => page('features')}>Features Overview</button>
+              <button onClick={() => page('careers')}>Careers</button>
               <button onClick={() => page('faq')}>FAQs</button>
               <button onClick={() => page('privacy')}>Privacy Policy</button>
+              <button onClick={() => page('terms')}>Terms &amp; Conditions</button>
               <a href="#admin">Admin Login</a>
             </div>
           </div>
-          <button className="btn small demo-btn" onClick={() => page('contact')}>▣ Book Free Demo</button>
+          <button className={route === 'contact' ? 'active' : ''} onClick={() => page('contact')}>Contact</button>
+          <button className="btn small demo-btn" onClick={() => page('contact')}>Book a Demo</button>
         </nav>
       </header>
 
       {/* HERO */}
       <section className="hero pg pg-home">
         <Reveal className="hero-copy">
-          <h1>Run the whole hospital<br /><em>from one screen.</em></h1>
-          <p>Reception, OPD, IPD, laboratory, pharmacy, billing and discharge — every department works on one connected patient record. Less typing, shorter queues, complete control for hospital management.</p>
+          <span className="hero-eyebrow">MedoNext HMS · One intelligent platform. Every hospital operation connected.</span><h1>Intelligent Hospital Management.<br /><em>Designed Around Your Workflow.</em></h1>
+          <p>Connect hospital departments, simplify everyday operations, and manage healthcare workflows through one integrated technology platform — configured around how your hospital actually works.</p>
           <div className="cta">
-            <button className="btn" onClick={() => go('demo')}>Book a Live Demo →</button>
-            <button className="btn ghost" onClick={() => go('modules')}>Explore the System</button>
+            <button className="btn" onClick={() => go('demo')}>Book a Personalized Demo</button>
+            <button className="btn ghost" onClick={() => go('modules')}>Explore Our Platform</button>
           </div>
           <div className="badges">{['ABDM Enabled', 'HIPAA aligned', 'HL7 aligned', 'NABH aligned', 'JCI aligned'].map(b => <span key={b}>{b}</span>)}</div>
           <small className="note">Aligned-workflow wording only. Supporting documents are shared and verified at the demo. Sample dashboard numbers are labelled as sample data.</small>
@@ -231,7 +255,7 @@ export default function App() {
 
 
       {/* IMPACT — Sheryians-style big heading + tall image cards */}
-      <section className="section impact pg pg-home">
+      <section className="section impact pg pg-home pg-why">
         <Reveal className="impact-head">
           <span className="impact-tag">IMPACT</span>
           <h2>How We Are Doing It Faster<br />And Better Than Others!</h2>
@@ -256,7 +280,7 @@ export default function App() {
       </section>
 
       {/* PATIENT JOURNEY */}
-      <section id="journey" className="section pg pg-features">
+      <section id="journey" className="section pg pg-features pg-home">
         <SectionHead kicker="Patient Journey" title="Scroll down. Walk through the hospital." text="One patient record moves through every department. No repeated typing. No lost paper. No blind spots." />
         <div className="journey-stack">
           {journey.map(([t, d, points], i) => (
@@ -349,7 +373,7 @@ export default function App() {
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="section narrow pg pg-faq">
+      <section id="faq" className="section narrow pg pg-faq pg-home">
         <SectionHead kicker="FAQ" title="Questions, answered plainly." />
         {faqs.map(([q, a]) => <Reveal key={q}><details className="faq"><summary>{q}</summary><p>{a}</p></details></Reveal>)}
       </section>
@@ -368,6 +392,95 @@ export default function App() {
         <DemoForm />
       </section>
 
+
+
+      {/* PRODUCT OVERVIEW / ECOSYSTEM */}
+      <section className="section pg pg-home pg-about overview">
+        <SectionHead kicker="Product Overview" title="One patient record. Every department connected." text="MedoNext HMS is built the way hospital work actually flows. A patient is registered once, and that single record travels with them — no re-typing at every desk, no department working from its own register, no charge remembered at discharge instead of captured where care happens." />
+        <div className="journey-flow">
+          {['Registration','Appointment','Consultation','Admission','Laboratory','Pharmacy','Billing','Discharge','Reports'].map((step, i) => (
+            <div className="flow-step" key={step}><span>{String(i + 1).padStart(2, '0')}</span><b>{step}</b>{i < 8 && <i>→</i>}</div>
+          ))}
+        </div>
+        <div className="grid3 static-grid">
+          {[['For clinical teams','Doctors and nurses see history, orders, reports and prescriptions on one screen, so consultation time goes to the patient — not to searching files.'],
+            ['For operations','Reception, wards, lab and pharmacy work from the same live queues and bed status, so handovers stop depending on phone calls and paper slips.'],
+            ['For management','Occupancy, collections and department activity are visible as they happen, instead of being assembled from six registers at month-end.']]
+            .map(([t, d]) => <Reveal key={t}><div className="card mini big"><h3>{t}</h3><p>{d}</p></div></Reveal>)}
+        </div>
+      </section>
+
+      {/* CUSTOMIZATION */}
+      <section className="section pg pg-home pg-why customize">
+        <SectionHead kicker="Customization" title="Your Hospital. Your Workflows. Your Software." text="No two hospitals run the same way. MedoNext is engineered as configurable modules, so workflows, forms, roles and reports are aligned to your departments during implementation — instead of your staff bending around rigid software." />
+        <div className="grid3 static-grid">
+          {[['Configurable workflows','Registration, consultation, admission and discharge steps follow your hospital\'s own process, approvals and documentation habits.'],
+            ['Department-specific setup','OPD, IPD, laboratory, pharmacy and billing each get the screens, queues and charges their team actually uses — nothing extra to learn.'],
+            ['Role-based access','Reception, doctors, nurses, pharmacy, lab and management each see only what their role needs, keeping patient data controlled.'],
+            ['Custom reports','Management reports are shaped around the questions your leadership asks — occupancy, collections, department performance.'],
+            ['Business configurations','Tariffs, packages, pharmacy stock, lab test catalogues and billing rules are configured for your facility, not copied from a template.'],
+            ['Scalable module architecture','Start with the modules you need today and switch on more departments as the hospital grows, on the same patient record.']]
+            .map(([t, d]) => <Reveal key={t}><div className="card mini big"><h3>{t}</h3><p>{d}</p></div></Reveal>)}
+        </div>
+      </section>
+
+      {/* SOLUTIONS */}
+      <section className="section pg pg-solutions pg-home">
+        <SectionHead kicker="Solutions" title="Built for the way your facility runs" text="The same connected platform, configured differently for each kind of healthcare organization." />
+        <div className="grid3 static-grid">
+          {[['Multi-specialty hospitals','OPD, IPD, laboratory, pharmacy, radiology and billing on one record, so high patient volume does not mean high confusion.'],
+            ['Small & medium hospitals','A practical system your existing staff can learn quickly, with implementation and training handled by our team.'],
+            ['Nursing homes','Registration, admission, ward care and billing simplified for lean teams that cannot afford administrative overhead.'],
+            ['Specialty clinics','Appointment queues, consultation records and prescriptions tuned to a single-specialty practice.'],
+            ['Diagnostic centers','Barcode-based sample flow, analyser-ready reporting and results that return directly to the patient record.'],
+            ['Hospital groups','A consistent system across facilities, with management visibility into how each unit is performing.']]
+            .map(([t, d]) => <Reveal key={t}><div className="card mini big"><h3>{t}</h3><p>{d}</p><button className="link-btn" onClick={() => page('contact')}>Discuss your setup →</button></div></Reveal>)}
+        </div>
+      </section>
+
+      {/* TECHNOLOGY */}
+      <section className="section pg pg-technology pg-home tech">
+        <SectionHead kicker="Technology & Architecture" title="Engineered like software. Trusted like infrastructure." text="MedoNext is developed by a team with a strong software-engineering background. The platform is modular by design: departments are independent modules sharing one patient record and one database, so the system stays maintainable as your hospital grows." />
+        <div className="arch">
+          <div className="arch-row">{['Reception','OPD & EMR','IPD & Ward','Laboratory','Pharmacy','Billing'].map(m => <span key={m}>{m}</span>)}</div>
+          <div className="arch-core"><b>MedoNext Core</b><small>One patient record · Role-based access · Connected workflows</small></div>
+          <div className="arch-row">{['Reports & Analytics','Admin CMS','Demo & Lead Management','Reviews','Mobile Access'].map(m => <span key={m}>{m}</span>)}</div>
+        </div>
+        <div className="grid3 static-grid">
+          {[['Modular architecture','Each department is a module on a shared core. New departments are added without rebuilding the system or migrating data.'],
+            ['Database management','One structured database holds the patient record, so every department reads and writes the same truth — no duplicate registers to reconcile.'],
+            ['Role-based security','Access is controlled by role and department, with admin-managed users, so sensitive records stay visible only to those who need them.'],
+            ['Integration-ready','The platform is built on open web technology with APIs, making it practical to connect with the tools and services your hospital already uses.'],
+            ['Scalable infrastructure','From a single clinic to a multi-department hospital, the same architecture scales with beds, departments and patient volume.'],
+            ['Deployment flexibility','Deployment and support arrangements are discussed openly during your demo and confirmed in writing before you commit.']]
+            .map(([t, d]) => <Reveal key={t}><div className="card mini big"><h3>{t}</h3><p>{d}</p></div></Reveal>)}
+        </div>
+      </section>
+
+      {/* WHY MEDONEXT */}
+      <section className="section pg pg-why">
+        <SectionHead kicker="Why MedoNext" title="A smarter, more connected hospital platform" text="We do not sell a bundle of disconnected screens. We build one connected system, configured around your workflows, and stay with your team after go-live." />
+        <div className="grid3 static-grid">
+          {[['Customizable workflows','The software adapts to your hospital — not the other way around.'],
+            ['Connected operations','Every department works on the same patient record, in real time.'],
+            ['Centralized information','One source of truth for clinical, operational and billing data.'],
+            ['Simplified management','Queues, beds, stock and collections visible without chasing registers.'],
+            ['Operational visibility','Management sees performance as it happens, not at month-end.'],
+            ['Implementation & support','Setup, staff training and go-live handholding by the team that built it.']]
+            .map(([t, d]) => <Reveal key={t}><div className="card mini big"><h3>{t}</h3><p>{d}</p></div></Reveal>)}
+        </div>
+      </section>
+
+      {/* TERMS PAGE */}
+      <section className="section narrow pg pg-terms">
+        <SectionHead kicker="Terms & Conditions" title="Terms & Conditions" text="The terms that apply when you use MedoNext HMS and this website." />
+        <div className="policy">
+          <h3>Use of the platform</h3><p>MedoNext HMS is provided by Gour Software &amp; Service, Indore, to hospitals and healthcare facilities under a written agreement covering modules, deployment, implementation, training and support.</p>
+          <h3>Customer responsibilities</h3><p>The hospital is responsible for the accuracy of data entered by its staff, for managing user access within its facility, and for obtaining patient consent where required.</p>
+          <h3>Demo requests</h3><p>Submitting a demo request allows our team to contact you about MedoNext HMS. Pricing is quoted in writing after understanding your facility; no price shown on this website is a binding offer.</p>
+          <h3>Contact</h3><p>Questions about these terms: <a href="mailto:support@medonext.com">support@medonext.com</a> · +91 74899 56343.</p>
+        </div>
+      </section>
 
       {/* CAREERS PAGE */}
       <section className="section pg pg-careers">
