@@ -479,3 +479,26 @@ h1,h2,h3{color:var(--navy);letter-spacing:-.02em}
 .deep-visual b{font-size:28px;line-height:1.25;margin:14px 0}
 .deep-visual small{color:#bae6fd}
 @media(max-width:900px){.legacy-grid,.deep-row{grid-template-columns:1fr}.deep-row.flip .deep-copy{order:0}}
+
+/* Customized look: every section different, animated cards, fixed 3D hero bg */
+.hero{background-attachment:fixed}
+.dash-card{animation:float3d 7s ease-in-out infinite;transform-style:preserve-3d}
+@keyframes float3d{0%,100%{transform:perspective(1100px) rotateY(-4deg) rotateX(2deg) translateY(0)}50%{transform:perspective(1100px) rotateY(3deg) rotateX(-2deg) translateY(-14px)}}
+.auto-cards .static-grid{display:flex!important;overflow-x:auto!important;gap:22px;padding:12px 4px 28px;scrollbar-width:none;cursor:grab}
+.auto-cards .static-grid::-webkit-scrollbar{display:none}
+.auto-cards .static-grid>*{flex:0 0 min(320px,84vw)!important}
+.card,.static-grid .card{transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+.card:hover,.static-grid .card:hover{transform:translateY(-8px);box-shadow:0 26px 50px rgba(10,31,61,.14);border-color:#67e8f9}
+.doctors{background:linear-gradient(180deg,#ecfeff,#fff);border-radius:28px}
+.overview{background:#fff}
+.customize{background:linear-gradient(180deg,#fff,#f4f8fb)}
+.deepdive{background:#fbfdff;border-radius:28px}
+.deep-visual{transition:transform .45s ease}
+.deep-row:hover .deep-visual{transform:perspective(1000px) rotateY(-3deg) translateY(-6px)}
+.legacy-stats div{transition:transform .35s ease,background .35s ease}
+.legacy-stats div:hover{transform:translateY(-6px) scale(1.03);background:rgba(255,255,255,.14)}
+.flow-step{transition:transform .3s ease,background .3s ease}
+.flow-step:hover{transform:translateY(-4px);background:#cffafe}
+.arch-row span{transition:transform .3s ease,border-color .3s ease}
+.arch-row span:hover{transform:translateY(-4px);border-color:#0e7490}
+@media(max-width:900px){.hero{background-attachment:scroll}}

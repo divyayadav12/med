@@ -130,7 +130,7 @@ export default function App() {
   const page = (name) => { location.hash = name; };
   useEffect(() => { document.body.dataset.route = route; }, [route]);
   useEffect(() => {
-    const rows = [...document.querySelectorAll('.section .grid3,.section .grid4,.section .grid2,.impact-grid')];
+    const rows = [...document.querySelectorAll('.section .grid3,.section .grid4,.section .grid2,.impact-grid,.auto-cards .static-grid')];
     const state = rows.map(el => ({ el, dir: 1, pause: false }));
     state.forEach(st => {
       st.el.addEventListener('mouseenter', () => st.pause = true);
@@ -411,7 +411,7 @@ export default function App() {
       </section>
 
       {/* CUSTOMIZATION */}
-      <section className="section pg pg-home pg-why customize">
+      <section className="section pg pg-home pg-why customize auto-cards">
         <SectionHead kicker="Customization" title="Your Hospital. Your Workflows. Your Software." text="No two hospitals run the same way. MedoNext is engineered as configurable modules, so workflows, forms, roles and reports are aligned to your departments during implementation — instead of your staff bending around rigid software." />
         <div className="grid3 static-grid">
           {[['Configurable workflows','Registration, consultation, admission and discharge steps follow your hospital\'s own process, approvals and documentation habits.'],
@@ -425,7 +425,7 @@ export default function App() {
       </section>
 
       {/* SOLUTIONS */}
-      <section className="section pg pg-solutions pg-home">
+      <section className="section pg pg-solutions pg-home auto-cards">
         <SectionHead kicker="Solutions" title="Built for the way your facility runs" text="The same connected platform, configured differently for each kind of healthcare organization." />
         <div className="grid3 static-grid">
           {[['Multi-specialty hospitals','OPD, IPD, laboratory, pharmacy, radiology and billing on one record, so high patient volume does not mean high confusion.'],
@@ -458,7 +458,7 @@ export default function App() {
       </section>
 
       {/* WHY MEDONEXT */}
-      <section className="section pg pg-why">
+      <section className="section pg pg-why auto-cards">
         <SectionHead kicker="Why MedoNext" title="A smarter, more connected hospital platform" text="We do not sell a bundle of disconnected screens. We build one connected system, configured around your workflows, and stay with your team after go-live." />
         <div className="grid3 static-grid">
           {[['Customizable workflows','The software adapts to your hospital — not the other way around.'],
@@ -503,7 +503,7 @@ export default function App() {
       </section>
 
       {/* FOR PERSONAL DOCTORS */}
-      <section className="section pg pg-home pg-solutions doctors">
+      <section className="section pg pg-home pg-solutions doctors auto-cards">
         <SectionHead kicker="For Personal Doctors" title="Your practice. Your patients. One simple system." text="MedoNext is not only for big hospitals. Individual doctors and personal clinics use it to run appointments, prescriptions and patient records without registers, files or a full-time receptionist." />
         <div className="grid3 static-grid">
           {[['Appointments & token queue','Patients book, tokens are issued, and your OPD queue stays visible — walk-ins and follow-ups in one list.'],
