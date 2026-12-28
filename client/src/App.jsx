@@ -91,10 +91,21 @@ function SectionHead({ kicker, title, text }) {
   return <Reveal className="head"><span className="kicker">{kicker}</span><h2>{title}</h2>{text && <p>{text}</p>}</Reveal>;
 }
 
+const MODULE_IMAGES = {
+  'Reception & Queue': 'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=900&q=80',
+  'OPD & EMR': 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=900&q=80',
+  'IPD & Ward': 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=900&q=80',
+  'Laboratory': 'https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=900&q=80',
+  'Pharmacy': 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=900&q=80',
+  'Billing & Finance': 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=80',
+  'Radiology': 'https://images.unsplash.com/photo-1530497610245-94d3c16cda28?auto=format&fit=crop&w=900&q=80',
+  'Discharge & TPA': 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=80',
+  'Reports & Analytics': 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80',
+};
 function ImageCard({ item, tall }) {
   return (
     <Tilt className={`card image-card ${tall ? 'tall' : ''}`}>
-      <div className="card-img"><img src={item.image} alt={item.title} loading="lazy" onError={e => { e.currentTarget.style.display = 'none'; }} /></div>
+      <div className="card-img"><img src={MODULE_IMAGES[item.title] || item.image} alt={item.title} loading="lazy" onError={e => { e.currentTarget.style.display = 'none'; }} /></div>
       <div className="card-body layer">
         {item.subtitle && <small>{item.subtitle}</small>}
         <h3>{item.title}</h3>
