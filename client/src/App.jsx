@@ -613,18 +613,6 @@ export default function App() {
         <Reveal className="center"><p>Don't see your role? Write to <a href="mailto:support@medonext.com">support@medonext.com</a> with your resume.</p></Reveal>
       </section>
 
-      {/* CONTACT PAGE */}
-      <section className="section pg pg-contact contact-page">
-        <span className="pill">Contact · Answers, simplified. →</span>
-        <h2 className="contact-title">Let's Talk.<br />We're All Ears.</h2>
-        <p className="contact-sub">Whether you've got a burning question, a big idea, or just want to say hi — we're ready.</p>
-        <div className="contact-grid">
-          <div><h3>✉ Email us</h3><p><a href="mailto:support@medonext.com">support@medonext.com</a><br />We reply within 24 hours.</p></div>
-          <div><h3>☎ Give us a ring</h3><p><a href="tel:+917489956343">+91 74899 56343</a><br />Available Mon–Fri, 10am–7pm</p></div>
-          <div><h3>⌂ Corporate Office</h3><p>Singapore Township Annex, Main Road, Talawali Chanda, Mangliya, Indore, Madhya Pradesh 453771</p></div>
-          <div><h3>⌂ Marketing Office</h3><p>213, BM Tower, Sapna Sangeeta Rd, Old Agrawal Nagar, Indore, Madhya Pradesh 452001</p></div>
-        </div>
-      </section>
 
       {/* PRIVACY PAGE */}
       <section className="section narrow pg pg-privacy">
