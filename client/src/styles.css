@@ -502,3 +502,26 @@ h1,h2,h3{color:var(--navy);letter-spacing:-.02em}
 .arch-row span{transition:transform .3s ease,border-color .3s ease}
 .arch-row span:hover{transform:translateY(-4px);border-color:#0e7490}
 @media(max-width:900px){.hero{background-attachment:scroll}}
+
+/* ===== 60-30-10 editorial SaaS design system ===== */
+body{background:#FAFAFA;color:#171717;font-family:Inter,'Plus Jakarta Sans','Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif}
+h1,h2,h3{letter-spacing:-.03em;color:#0A0A0A}
+p{line-height:1.6}
+.section{padding:104px 24px}
+.card,.static-grid .card,.review-card,.faq,.logo-card{background:#FFFFFF;border:1px solid #E5E5E5;box-shadow:none;border-radius:16px}
+.card:hover,.static-grid .card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(10,10,10,.07);border-color:#d4d4d4}
+.nav{background:rgba(250,250,250,.78);backdrop-filter:blur(18px);border:1px solid #E5E5E5;box-shadow:0 12px 36px rgba(10,10,10,.07)}
+.btn{background:#0e7490;box-shadow:none}
+.btn:hover{background:#155e75;box-shadow:0 12px 26px rgba(14,116,144,.24)}
+.kicker{background:#fff;border:1px solid #E5E5E5;color:#0e7490}
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1120px;margin:0 auto}
+.bento-cell{background:#fff;border:1px solid #E5E5E5;border-radius:20px;padding:32px;transition:transform .3s ease,box-shadow .3s ease}
+.bento-cell:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(10,10,10,.08)}
+.bento-cell.wide{grid-column:span 2}
+.bento-cell span{color:#0e7490;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+.bento-cell h3{font-size:23px;line-height:1.2;margin:14px 0 10px}
+.bento-cell p{color:#525252;font-size:15.5px}
+.bento-cell.accent{background:#0A0A0A;border-color:#0A0A0A}
+.bento-cell.accent h3{color:#fff}.bento-cell.accent p{color:#d4d4d4}
+.bento-cell.accent .btn{margin-top:18px}
+@media(max-width:900px){.bento{grid-template-columns:1fr}.bento-cell.wide{grid-column:span 1}.section{padding:64px 18px}}

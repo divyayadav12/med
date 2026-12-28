@@ -535,6 +535,19 @@ export default function App() {
           ))}
       </section>
 
+
+      {/* BENTO FEATURES */}
+      <section className="section pg pg-home bento-wrap">
+        <SectionHead kicker="Why teams switch" title="Less typing. Shorter queues. Clear numbers." text="Four things hospital teams notice in the first month — measured in their daily work, not in marketing claims." />
+        <div className="bento">
+          <div className="bento-cell wide"><span>OPD</span><h3>Registration to prescription, one record</h3><p>Token, queue, consultation, e-prescription and test orders happen on the same patient record. Pharmacy and lab see the order before the patient reaches the counter.</p></div>
+          <div className="bento-cell"><span>Billing</span><h3>Charges captured where care happens</h3><p>No charge is remembered at discharge. Every dispense, test and procedure posts to the bill as it happens.</p></div>
+          <div className="bento-cell"><span>Wards</span><h3>Live bed status</h3><p>Reception, nursing and management see the same occupancy, updated the moment a bed is allotted or freed.</p></div>
+          <div className="bento-cell"><span>Reports</span><h3>Numbers without the month-end chase</h3><p>Collections, occupancy and department load are visible daily — not assembled from registers later.</p></div>
+          <div className="bento-cell wide accent"><span>Customization</span><h3>Configured around your hospital, in 23 years of practice</h3><p>Workflows, forms, roles, tariffs and reports are set up for your departments during implementation, with staff training and go-live support from the team that built it.</p><button className="btn small" onClick={() => page('contact')}>Book a Demo</button></div>
+        </div>
+      </section>
+
       {/* CAREERS PAGE */}
       <section className="section pg pg-careers">
         <SectionHead kicker="Careers" title="Build hospital software that hospitals actually use." text="Join Gour Software & Service, Indore. We hire people who like solving real hospital problems — OPD queues, billing, pharmacy, lab and everything in between." />
