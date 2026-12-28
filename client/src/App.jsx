@@ -290,9 +290,12 @@ export default function App() {
 
       <section className="section pg pg-about">
         <SectionHead kicker="Who We Are" title={<>Gour Software &amp; Services — <span className="grad-text">23 years in healthcare</span></>} text="For over two decades we have built cloud-based hospital systems, EMR, medical billing and connected pharmacy and lab software for hospitals and clinics across India — helping hospitals control cost, staff save time, and patients receive better care. Most of our new customers arrive through referrals from existing ones." />
+        <div className="about-stats">
+          {[['20+','Team members — support experts, product builders and designers'],['99.9%','System uptime across live hospitals'],['25k+','Support tickets resolved'],['500+','Hospitals & clinics onboarded'],['24/7','Onboarding and support availability']].map(([n,l]) => <div className="about-stat" key={l}><b>{n}</b><span>{l}</span></div>)}
+        </div>
         <div className="grid3 static-grid">
-          {[['Our Mission','Doctor-friendly, intelligent software that makes hospitals more efficient, more secure and more patient-focused — operations that are easier, faster and safer every day.'],
-            ['Our Vision','To be the hospital management platform Indian healthcare providers rely on as care keeps changing — simpler operations, empowered doctors, lower costs and billing that stays compliant.'],
+          {[['Our Mission','Doctor-friendly, intelligent software designed with doctors and administrators: it saves valuable time, prevents revenue leakage, improves patient satisfaction and standardizes operations to global healthcare benchmarks.'],
+            ['Our Vision','To be the hospital management platform Indian healthcare relies on: simpler cloud operations, EMR that empowers doctors, inventory control that lowers cost, and billing that stays compliant.'],
             ['Customer-First, Always','Every feature is designed around the people who use it daily: doctors, nurses, reception, pharmacy, lab and management.'],
             ['Simple & Reliable','Built for doctors, not tech experts. If a screen needs a manual, we redesign the screen.'],
             ['Long-Term Relationships','We grow with our partners. Onboarding, training and after-sales support stay with the same team that built your system.'],
