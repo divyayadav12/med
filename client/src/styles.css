@@ -703,3 +703,13 @@ body{overflow-x:hidden}
 .contact-side p{margin:0;color:#475569;line-height:1.65}
 .contact-side a{color:var(--brand2);font-weight:700}
 @media(max-width:640px){.contact-side{grid-template-columns:1fr}}
+.card,.bento-cell{border:1.5px solid #cfe6ef;border-top:4px solid var(--brand2);border-radius:20px;box-shadow:0 14px 32px rgba(11,79,113,.07)}
+.image-card{border-top:1.5px solid #cfdde6}
+.bento{max-width:none;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.bento-cell{min-height:0}
+@media(max-width:1000px){.bento{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.bento{grid-template-columns:1fr}}
+.bento-cell.wide{grid-column:span 2}
+.bento-cell.accent{grid-column:1/-1;background:linear-gradient(120deg,#062a3f,#0b4f71);border-top:4px solid var(--brand3)}
+@media(max-width:1000px){.bento-cell.wide{grid-column:span 2}}
+@media(max-width:640px){.bento-cell.wide{grid-column:span 1}}
