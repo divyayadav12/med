@@ -696,3 +696,5 @@ body{overflow-x:hidden}
 @media(max-width:820px){.big-footer{padding:36px 24px 24px}}
 .impact-card::after{background:linear-gradient(105deg,rgba(4,32,51,.78) 0%,rgba(6,52,78,.52) 45%,rgba(8,80,110,.28) 100%)}
 .impact-card:hover::after{background:linear-gradient(105deg,rgba(4,32,51,.62) 0%,rgba(6,52,78,.38) 45%,rgba(8,80,110,.16) 100%)}
+.footer-name{font-size:clamp(90px,17.5vw,260px);-webkit-text-stroke:2.5px rgba(11,79,113,.85)}
+.footer-name:hover{-webkit-text-stroke:2.5px var(--brand)}
