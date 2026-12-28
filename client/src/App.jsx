@@ -131,6 +131,37 @@ const DETAIL_PAGES = {
   'mod-radiology': { kicker: 'Modules', title: 'Radiology', text: 'Imaging orders, scheduling and reporting connected to OPD, IPD and billing.', points: [['Orders with clinical context','Study requests arrive with diagnosis and referring doctor details.'],['Scheduling without clashes','Machine slots and patient appointments managed in one calendar.'],['Reports on the record','Findings attach to the patient file for the treating team.']] },
 };
 
+const POLICY_PAGES = {
+  'cancellation-refund': { kicker: 'Cancellation & Refund', title: 'Cancellation & Refund Policy', intro: 'Clear rules for cancelling your MedoNext subscription and when refunds apply — no surprises.', img: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1800&q=80', lead: 'We value the trust hospitals place in us, so our subscription terms are kept simple and transparent. This page explains how cancellation works, when a refund is possible, and how renewal happens.', cards: [
+    ['1. Cancelling your subscription','You can cancel anytime from your MedoNext dashboard or by emailing support@medonext.com. Cancellation takes effect at the end of your current billing cycle, so your team keeps access until then.'],
+    ['2. When refunds apply','Refunds are available only when requested within 7 days of the initial purchase, and only if the software has not yet been used to generate reports or billing.'],
+    ['3. When refunds do not apply','Once active data usage or customization work has begun, refunds are not applicable. Yearly plans are non-refundable after the first 7 days.'],
+    ['4. Auto-renewal','Subscriptions renew automatically unless you cancel before the next billing date. We recommend noting your renewal date so there are no surprises.'],
+    ['5. Demo & trial plans','Free demo and trial plans are for evaluation only. No refunds apply to free or promotional plans.'],
+    ['6. Billing support','For any billing or refund question, email support@medonext.com with your registered ID and our team will help you during business hours, 10 AM – 7 PM IST.']] },
+  'cookie-policy': { kicker: 'Cookie Policy', title: 'Cookie Policy', intro: 'How MedoNext uses cookies to keep you logged in securely, make the platform faster, and improve hospital workflows.', img: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1800&q=80', lead: 'Cookies are small text files stored on your device that help websites function smoothly, remember preferences and understand usage. By using MedoNext, you consent to cookies as described here. They help us secure accounts, speed up the platform and personalize your experience.', cards: [
+    ['Essential cookies','Required for secure login, session authentication and smooth operation of core modules. Without these, login, patient records and billing cannot work. Duration: session.'],
+    ['Analytics cookies','Help us understand how features are used so we can improve workflows and performance insights. Duration: 6–24 months.'],
+    ['Functional cookies','Remember your display settings, language and dashboard preferences so the platform opens the way you left it. Duration: 12 months.'],
+    ['Marketing cookies','Used to show relevant information about MedoNext and measure campaign performance. Duration: 1–24 months.'],
+    ['Managing your preferences','You can accept, reject or manage cookies in your browser settings — in Chrome: Settings → Privacy & Security → Site Settings → Cookies. Disabling essential cookies may affect core functions.'],
+    ['Compliance & contact','Our cookie practices align with India\'s data protection principles and GDPR/HIPAA-aligned workflows where applicable. Questions: support@medonext.com · Singapore Township Annex, Talawali Chanda, Mangliya, Indore 453771.']] },
+  'data-processing': { kicker: 'Data Processing Agreement', title: 'Data Processing Agreement', intro: 'How MedoNext collects, stores, processes and protects patient data on behalf of your hospital.', img: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1800&q=80', lead: 'This agreement is part of the service terms between MedoNext (Gour Software & Services Pvt. Ltd.) and your healthcare organization. Your hospital decides how patient data is used; MedoNext processes it only on your instructions, solely to deliver hospital management services.', cards: [
+    ['Definitions','Personal data is any information relating to a patient or identifiable individual. Processing covers storage, retrieval, organization, transmission and deletion. Your hospital is the controller; MedoNext is the processor.'],
+    ['Roles & responsibilities','Your hospital owns and controls all patient records and ensures data entered is accurate and lawful. MedoNext never sells, shares or uses your data for any commercial purpose.'],
+    ['Security & protection','End-to-end encryption for stored and transmitted data, secure cloud hosting with firewall and access controls, multi-level authentication, and daily automated encrypted backups.'],
+    ['Access & authorization','Patient data access is strictly role-based. Your admins manage staff permissions and logins; our support team accesses data only when you authorize it for troubleshooting.'],
+    ['Retention, export & deletion','Data stays stored securely while your subscription is active. You may request an export anytime (PDF, Excel, EMR records). After cancellation, data may be retained for 60 days before secure deletion.'],
+    ['Third parties, breaches & compliance','Secure cloud and messaging integrations (such as WhatsApp or SMS) do not view patient medical details. Any security incident is notified to you immediately with mitigation steps. We follow India\'s DPDP Act 2023, GDPR where applicable, and NABL data workflow standards for labs.']] },
+  'acceptable-use': { kicker: 'Acceptable Use Policy', title: 'Acceptable Use Policy', intro: 'MedoNext is built for ethical, compliant and secure digital healthcare. These are the rules every user agrees to.', img: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1800&q=80', lead: 'By accessing or using MedoNext, you agree to this policy. It describes what the platform is meant for, what is not allowed, and how we keep patient data and the system itself safe.', cards: [
+    ['1. Intended use','Lawful healthcare operations only: patient registration, treatment, billing and documentation; hospital administration; pharmacy, lab, radiology and bio-waste management; doctor and staff scheduling, tele-consultation and follow-ups.'],
+    ['2. Prohibited activities','No inaccurate, illegal or fraudulent records; no sharing patient data without consent; no reselling or unauthorized access; no bypassing security; no reverse-engineering or cloning; no spam or bulk unsolicited messaging; no malware or harmful code.'],
+    ['3. Patient confidentiality','Patient data must be used strictly for diagnosis and treatment, following your hospital\'s authorization levels. Sharing personal logins between staff is strictly prohibited.'],
+    ['4. Accounts & access','Every user must have an individual login. Admins are responsible for granting and removing staff access, and compromised passwords must be reset immediately.'],
+    ['5. System integrity','Do not use scripts or bots to overload the system, and do not export or copy data in bulk without authorization. Report any security or access issue to support immediately.'],
+    ['6. Enforcement & reporting','Accounts that violate this policy may be suspended or terminated; serious violations can mean permanent removal and legal action. Report misuse to support@medonext.com. We may revise this policy as regulations change.']] },
+};
+
 export default function App() {
   const [route, setRoute] = useState(location.hash.replace('#', '') || 'home');
   const [content, setContent] = useState(fallback.content);
@@ -668,9 +699,32 @@ export default function App() {
             ['Digital Marketing Executive', 'Run campaigns and content that help hospitals discover MedoNext.', 'Indore · Full-time']]
             .map(([t, d, m]) => <Reveal key={t}><Tilt className="card mini big"><small>{m}</small><h3>{t}</h3><p>{d}</p><a className="btn small" href={`mailto:support@medonext.com?subject=${encodeURIComponent('Application: ' + t)}`}>Apply by Email →</a></Tilt></Reveal>)}
         </div>
+        <div className="careers-form card">
+          <h3>Apply online</h3>
+          <p>We are not just hiring — we are investing in people who want to make a difference. If you are passionate, curious and ready to grow, fill the form below and our team will reach out.</p>
+          <iframe title="MedoNext Careers Application Form" src="https://docs.google.com/forms/d/e/1FAIpQLSe_HTEaeOXcyZwffLEj3my_aI50Ds6JB1A3AvaALiAmKt2xeA/viewform?embedded=true" loading="lazy">Loading…</iframe>
+        </div>
         <Reveal className="center"><p>Don't see your role? Write to <a href="mailto:support@medonext.com">support@medonext.com</a> with your resume.</p></Reveal>
       </section>
 
+
+
+      {/* EXTRA POLICY PAGES */}
+      {POLICY_PAGES[route] && (
+        <section className="section pg policy-page">
+          <SectionHead kicker={POLICY_PAGES[route].kicker} title={<span className="big-heading">{POLICY_PAGES[route].title}</span>} text={POLICY_PAGES[route].intro} />
+          <div className="policy-hero-img"><img src={POLICY_PAGES[route].img} alt={POLICY_PAGES[route].title} /></div>
+          <p className="policy-lead">{POLICY_PAGES[route].lead}</p>
+          <div className="policy-grid">
+            {POLICY_PAGES[route].cards.map(([h, t]) => <div className="card mini big policy-card" key={h}><h3>{h}</h3><p>{t}</p></div>)}
+          </div>
+          <div className="policy-contact card mini big">
+            <h3>Questions? Talk to our team</h3>
+            <p>Support hours 10 AM – 7 PM (IST), Monday to Friday · <a href="mailto:support@medonext.com">support@medonext.com</a> · <a href="tel:+917489956343">+91 74899 56343</a></p>
+            <button className="card-btn" onClick={() => page('contact')}>Book a Demo →</button>
+          </div>
+        </section>
+      )}
 
       {/* PRIVACY PAGE */}
       <section className="section narrow pg pg-privacy">
@@ -712,6 +766,10 @@ export default function App() {
             <button onClick={() => go('faq')}>FAQ</button>
             <button onClick={() => page('privacy')}>Privacy Policy</button>
             <button onClick={() => page('terms')}>Terms &amp; Conditions</button>
+            <button onClick={() => page('cancellation-refund')}>Cancellation &amp; Refund</button>
+            <button onClick={() => page('cookie-policy')}>Cookie Policy</button>
+            <button onClick={() => page('data-processing')}>Data Processing Agreement</button>
+            <button onClick={() => page('acceptable-use')}>Acceptable Use Policy</button>
             <a href="#admin">Admin Login</a>
           </div>
           <div>
