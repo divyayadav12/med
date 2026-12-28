@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import fallback from './fallback.json';
 
 const API = import.meta.env.VITE_API_URL || '/api';
-const DASH = 'https://advance.softy.care/assets/real/Medonext-HMS-dashboard-1-e1760608856179.png';
+import DASH from './dashboardImage.js';
 const MOBILE = 'https://advance.softy.care/assets/real/Medonext-HMS-mobile-login-1-e1760610516991.png';
 
 async function api(path, options = {}) {
@@ -413,6 +413,22 @@ export default function App() {
         <ReviewForm />
       </section>
 
+
+      {/* DIGITAL RECORDS */}
+      <section className="section pg pg-home digital-records">
+        <div className="dr-inner">
+          <span className="dr-kicker">MedoNext Digital Records</span>
+          <h2>Medical records, digitized end to end</h2>
+          <div className="dr-grid">
+            <div><h3>Record Digitization</h3><p>Scanning and extraction of patient data from paper case files into structured, searchable digital records.</p></div>
+            <div><h3>Handwritten Notes to Data</h3><p>Handwritten medical record extraction that turns doctor notes into clean, structured patient information.</p></div>
+            <div><h3>24/7 Appointment Booking</h3><p>Virtual appointment booking connected to the same patient record, so front desk and doctors stay in sync.</p></div>
+            <div><h3>Clinic Workflow, Simplified</h3><p>Medical records analysis and transcription into structured medical notes, built into your daily clinic workflow.</p></div>
+          </div>
+          <button className="btn" onClick={() => page('contact')}>Book a Demo</button>
+        </div>
+      </section>
+
       {/* FAQ */}
       <section id="faq" className="section narrow pg pg-faq pg-home">
         <SectionHead kicker="FAQ" title="Questions, answered plainly." />
@@ -594,6 +610,7 @@ export default function App() {
           <div className="bento-cell"><span>Billing</span><h3>Charges captured where care happens</h3><p>No charge is remembered at discharge. Every dispense, test and procedure posts to the bill as it happens.</p></div>
           <div className="bento-cell"><span>Wards</span><h3>Live bed status</h3><p>Reception, nursing and management see the same occupancy, updated the moment a bed is allotted or freed.</p></div>
           <div className="bento-cell"><span>Reports</span><h3>Numbers without the month-end chase</h3><p>Collections, occupancy and department load are visible daily — not assembled from registers later.</p></div>
+          <div className="bento-cell"><span>Pharmacy</span><h3>Prescriptions reach before patients</h3><p>Stock, expiry and barcode billing update with every dispense, so peak-hour counters stay calm.</p></div>
           <div className="bento-cell wide accent"><span>Customization</span><h3>Configured around your hospital, in 23 years of practice</h3><p>Workflows, forms, roles, tariffs and reports are set up for your departments during implementation, with staff training and go-live support from the team that built it.</p><button className="btn small" onClick={() => page('contact')}>Book a Demo</button></div>
         </div>
       </section>

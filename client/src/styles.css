@@ -730,3 +730,12 @@ body{overflow-x:hidden}
 .team-grid .card small{display:inline-block;background:#e0f2f7;color:#0b4f71;font-weight:800;padding:6px 16px;border-radius:999px;font-size:13px}
 .grad-text{background:linear-gradient(100deg,#0b4f71,#0e7490 55%,#14b8a6);-webkit-background-clip:text;background-clip:text;color:transparent}
 .section-head h2{font-size:clamp(38px,4vw,58px);letter-spacing:-.03em}
+.hero-3d{width:min(760px,100%)}
+.digital-records{background:linear-gradient(rgba(4,32,51,.86),rgba(6,52,78,.82)),url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1800&q=80') center/cover;border-radius:0;color:#fff;text-align:center;padding:90px 56px}
+.dr-kicker{letter-spacing:.16em;text-transform:uppercase;color:#7dd3fc;font-weight:800;font-size:13px}
+.digital-records h2{color:#fff;font-size:clamp(34px,3.6vw,52px);margin:16px 0 44px}
+.dr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;max-width:1400px;margin:0 auto 44px;text-align:center}
+.dr-grid h3{color:#fff;font-size:21px;margin:0 0 12px}
+.dr-grid p{color:#dbeafe;line-height:1.7;margin:0}
+@media(max-width:1000px){.dr-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.dr-grid{grid-template-columns:1fr}.digital-records{padding:64px 22px}}
