@@ -741,3 +741,7 @@ body{overflow-x:hidden}
 @media(max-width:600px){.dr-grid{grid-template-columns:1fr}.digital-records{padding:64px 22px}}
 .brand-logo{height:44px;width:auto;display:block}
 .footer-logo{background:#fff;border-radius:10px;padding:6px 10px;height:52px}
+.detail-page .bento{grid-template-columns:1fr 1fr}
+.detail-page .bento-cell.wide{grid-column:span 1}
+.detail-page .bento-cell.accent{grid-column:1/-1}
+@media(max-width:760px){.detail-page .bento{grid-template-columns:1fr}}
