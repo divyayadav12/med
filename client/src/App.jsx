@@ -748,13 +748,14 @@ function Admin() {
       </header>
       <div className="ops-layout">
         <aside className="ops-side">
-          <b>MedoNext</b><small>Hospital Management</small>
-          {[['overview','▦ Operations'],['leads','◷ Demo Leads'],['reviews','★ Reviews'],['content','▤ Content Cards']].map(([t,l]) => <button key={t} className={tab===t?'active':''} onClick={() => setTab(t)}>{l}{t==='leads' && stats ? <span className="ops-badge">{stats.newLeads}</span> : null}</button>)}
+          <b>▦ MedoNext</b><small>General Hospital</small>
+          {[['overview','▦ Operations'],['leads','◷ Appointments'],['overview','▭ Wards & beds'],['leads','♟ Patients'],['content','✚ Clinicians'],['content','⚕ Pharmacy'],['reviews','★ Reviews']].map(([t,l],i) => <button key={l} className={tab===t && i<2?'active':''} onClick={() => setTab(t)}>{l}{l.includes('Appointments') && stats ? <span className="ops-badge">{stats.newLeads}</span> : null}</button>)}
           <a href="#home">← View website</a>
         </aside>
         <div className="ops-main">
-      <h1>{tab === 'overview' ? 'Operations & overview' : 'Admin Dashboard'}</h1>
-      <p className="note">{new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })} · Day shift · Database: {stats?.database || '…'}</p>
+      <div className="ops-head"><div><h1>{tab === 'overview' ? 'Operations & bed overview' : 'Admin Dashboard'}</h1>
+      <p className="note">{new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })} &nbsp;|&nbsp; Day Shift (07:00 – 19:00) &nbsp;|&nbsp; Database: {stats?.database || '…'}</p></div>
+      <div className="ops-actions"><button className="btn small ghost" onClick={() => setTab('content')}>⇄ Transfer ward</button><button className="btn small" onClick={() => setTab('leads')}>＋ New check-in</button></div></div>
       {msg && <p className="form-msg error">{msg}</p>}
       {stats && <div className="stats">
         {[['Total leads', stats.leads], ['New leads', stats.newLeads], ['Reviews', stats.reviews], ['Pending reviews', stats.pendingReviews], ['Content cards', stats.content]]
@@ -763,18 +764,23 @@ function Admin() {
       <p className="note">Database: {stats?.database || '…'} {stats?.database === 'demo-memory' && '— set MONGO_URI in server/.env + run npm run seed for permanent Mongoose storage.'}</p>
       {tab === 'overview' && <>
         <div className="ops-cards">
-          <div className="ops-card"><span>Total demo leads</span><b>{stats?.leads ?? '—'}</b><small>{stats?.newLeads ?? 0} new, awaiting contact</small></div>
-          <div className="ops-card"><span>Reviews</span><b>{stats?.reviews ?? '—'}</b><small>{stats?.pendingReviews ?? 0} pending approval</small></div>
-          <div className="ops-card"><span>Content cards live</span><b>{stats?.content ?? '—'}</b><small>Modules, products, team, hospitals</small></div>
-          <div className="ops-card note-card"><span>Shift handoff note</span><p>New demo leads ko pehle call karo, pending reviews approve karo, phir content cards check karo.</p><small>Logged by MedoNext CMS</small></div>
+          <div className="ops-card"><span>Total demo leads</span><b>{stats?.leads ?? '—'} <small>{stats?.newLeads ?? 0} new</small></b><small>Website se aayi demo requests</small></div>
+          <div className="ops-card"><span>Today's check-ins</span><b>{stats?.newLeads ?? '—'} <small>/ {stats?.leads ?? 0} total</small></b><small>New leads awaiting contact</small></div>
+          <div className="ops-card"><span>On-duty clinicians</span><b>{content.filter(c=>c.type==='team').length} <small>team</small></b><small>Board, developer, sales & support</small></div>
+          <div className="ops-card note-card"><span>Shift handoff note <em>06:45 AM</em></span><p>New demo leads ko pehle call karo, pending reviews approve karo, phir content cards check karo.</p><small>◉ Logged by MedoNext CMS</small></div>
         </div>
-        <h2 className="ops-h2">Active departments</h2>
+        <div className="ops-row-head"><h2 className="ops-h2">Active units & wards</h2><small>Select a unit to filter today's queue</small></div>
         <div className="ops-units">
-          {[['OPD & EMR','Token queue · Consultation','86%'],['IPD & Ward','Beds · Nursing · Rounds','76%'],['Laboratory','Barcode · Reports','64%'],['Pharmacy','Stock · Expiry · Billing','58%']].map(([t,d,w]) => (
-            <div className="ops-unit" key={t}><b>{t}</b><small>{d}</small><div className="ops-bar"><i style={{width:w}} /></div><small>Sample operational view</small></div>
+          {[['4N','Cardiology','Dr. Elena Rostova','18 / 24','75%','6 telemetry beds open for afternoon admissions.'],
+            ['ICU-A','Surgical','Dr. Marcus Vance','15 / 16','94%','1 isolation bed open; 2 step-downs pending.'],
+            ['3S','Telemetry','Dr. Priya Nair','28 / 32','88%','4 beds held for incoming ICU-A transfers.'],
+            ['Outpatient','Clinic B','Dr. Samuel Cho','9 / 14','64%','5 exam rooms open; 16 afternoon visits booked.']].map(([code,t,doc,frac,w,note]) => (
+            <div className="ops-unit" key={code}><div className="ops-unit-top"><b>{code}</b><span className="ops-frac">{frac}</span></div><strong>{t}</strong><small>{doc}</small><div className="ops-bar"><i style={{width:w}} /></div><small>{note}</small></div>
           ))}
         </div>
-        <h2 className="ops-h2">Latest demo leads</h2>
+        <p className="note">Unit figures are a sample operational view for design preview.</p>
+        <h2 className="ops-h2">Today's check-ins & admissions <small>({leads.length} showing)</small></h2>
+        <div className="ops-filters">{['All units','4N Cardiology','ICU-A Surgical','3S Telemetry','Outpatient Clinic B'].map((f,i) => <button key={f} className={i===0?'active':''}>{f}</button>)}</div>
         <div className="table-wrap"><table><thead><tr><th>Name</th><th>Hospital</th><th>City</th><th>Interest</th><th>Status</th></tr></thead>
         <tbody>{leads.slice(0,6).map(l => <tr key={l._id}><td>{l.name}</td><td>{l.hospital}</td><td>{l.city}</td><td>{l.interest}</td><td><span className="ops-status">{l.status}</span></td></tr>)}
         {!leads.length && <tr><td colSpan="5">No demo leads yet. Website ke Book a Demo form se lead aate hi yahan dikhegi.</td></tr>}</tbody></table></div>
